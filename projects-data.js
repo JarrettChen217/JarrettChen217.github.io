@@ -3187,7 +3187,7 @@ const PROJECTS = {
             "Course team repository",
             "课程小组仓库"
           ],
-          "url": "https://github.com/JarrettChen217/ITP_team025_staticsound"
+          "url": "https://github.com/JarrettChen217/ITP_team025_staticsound/tree/2024_sem2"
         },
         {
           "label": [

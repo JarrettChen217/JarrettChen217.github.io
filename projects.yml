@@ -1493,7 +1493,7 @@ projects:
       - label: {en: Try the AVL animation, zh: 体验 AVL 动画}
         url: https://dev-aia.vercel.app/animation/?alg=AVLTree&mode=operations
       - label: {en: Course team repository, zh: 课程小组仓库}
-        url: https://github.com/JarrettChen217/ITP_team025_staticsound
+        url: https://github.com/JarrettChen217/ITP_team025_staticsound/tree/2024_sem2
       - label: {en: Algorithms in Action upstream, zh: Algorithms in Action 上游仓库}
         url: https://github.com/algorithms-in-action/algorithms-in-action.github.io
     architecture:

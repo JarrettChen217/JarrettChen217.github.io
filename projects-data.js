@@ -36,6 +36,192 @@ const PROJECTS = {
   ],
   "projects": [
     {
+      "id": "gnome-heist",
+      "name": [
+        "Gnome Heist",
+        "Gnome Heist（地精夜袭）"
+      ],
+      "date": [
+        "Nov – Dec 2026 · Columbia University · COMS E6998",
+        "2026年11月 – 12月 · 哥伦比亚大学 · COMS E6998"
+      ],
+      "region": "ny",
+      "type": "academic",
+      "tech": "TypeScript, Cloudflare Workers, LLM evaluation",
+      "summary": [
+        "A farmer reads overnight clues to plan the next night’s defense. See which plan takes effect when the model responds, times out or proposes an invalid move.",
+        "农夫根据夜里留下的线索安排下一晚的防守。切换模型正常响应、超时和行动无效三种情况，看看最终采用哪套方案。"
+      ],
+      "background": [
+        "For my individual final project in COMS E6998, I designed the opponent and specified how the browser game should handle failed model calls. Coding agents implemented the game. My instructor reviewed the design and classmates gave feedback after playtesting.",
+        "这是我在 COMS E6998 的个人期末项目。我设计对手策略，明确浏览器游戏如何处理模型调用失败，由编程智能体实现。老师点评了设计，同学在试玩后提供反馈。"
+      ],
+      "work": [
+        [
+          "I specified 12 fixed inputs covering three mornings in each of four scenarios. The model and the rule baseline get the same map, visible clues and board state each time.",
+          "我设计了四组情境，每组取三个清晨，共 12 个固定输入。每次对照时，模型和规则基线看到相同的地图、线索和棋盘状态。"
+        ],
+        [
+          "I separated the model’s response from the action the Cloudflare Worker applies. Counting a fallback as a model decision would give the model credit for a move the rules chose.",
+          "我把模型回复与 Cloudflare Worker 最终采用的行动分开记录。如果把回退也算作模型决策，就会把规则选出的行动归功于模型。"
+        ]
+      ],
+      "workHeading": [
+        "How I designed the offline comparison",
+        "我如何设计离线对照"
+      ],
+      "boundary": [
+        "The example uses a fictional morning. The course playtest and original evaluation cases remain private.",
+        "上方演示使用虚构的清晨场景。课程试玩和原始评测样例不公开。"
+      ],
+      "sectionOrder": [
+        "workflow",
+        "background",
+        "contributions",
+        "scope"
+      ],
+      "keywords": [
+        "browser game",
+        "farmer",
+        "model call",
+        "invalid action",
+        "timeout",
+        "rule-based fallback",
+        "offline evaluation",
+        "浏览器游戏",
+        "农夫",
+        "模型调用",
+        "无效行动",
+        "超时",
+        "规则回退",
+        "离线评测"
+      ]
+    },
+    {
+      "id": "tank-maze",
+      "name": [
+        "Tank Maze",
+        "Tank Maze（坦克迷宫）"
+      ],
+      "date": [
+        "Oct – Nov 2026 · Columbia University · COMS E6998",
+        "2026年10月 – 11月 · 哥伦比亚大学 · COMS E6998"
+      ],
+      "region": "ny",
+      "type": "academic",
+      "tech": "Reinforcement learning, PPO, local inference",
+      "summary": [
+        "A real-time opponent picks an action locally on every tick. Swap starting positions on a held-out map to see how I compared two PPO policies.",
+        "实时对手在游戏循环的每一步都要在本地选动作。在留出地图上交换双方起点，看看我如何比较两版 PPO 策略并决定保留哪一版。"
+      ],
+      "background": [
+        "Tank Maze was my individual midterm project for COMS E6998, based on Tank Trouble. I defined the requirements and acceptance criteria, chose the policy and playtested the Mac build before accepting it. Coding agents handled implementation. My instructor and classmates gave design and playtest feedback.",
+        "Tank Maze 是我在 COMS E6998 的个人期中项目，参考了 Tank Trouble。我设定需求和验收标准，负责策略选型，并在试玩后验收了 Mac 版。编程智能体负责实现，老师和同学提供了设计点评和试玩反馈。"
+      ],
+      "work": [
+        [
+          "The local PPO policy had already replaced an external baseline. I compared the next checkpoint with that policy on maps reserved for evaluation. Swapping sides gave both versions the same chance to benefit from a favorable start.",
+          "本地 PPO 策略此前已替换外部基线。我让新检查点和当时使用的策略在专门留作评测的地图上对战。双方交换起点，都有机会利用更有利的出生位置。"
+        ],
+        [
+          "Across both starting positions on the held-out maps, the newer checkpoint showed no consistent advantage, whether choosing the most probable action or sampling. I kept the existing policy.",
+          "在这组留出地图上交换双方起点后，无论选取概率最高的动作，还是按概率采样，新检查点都没有显示出稳定优势。因此我保留了原策略。"
+        ]
+      ],
+      "workHeading": [
+        "Why I kept the existing policy",
+        "为什么保留原策略"
+      ],
+      "sectionOrder": [
+        "workflow",
+        "background",
+        "contributions",
+        "credits"
+      ],
+      "credits": [
+        {
+          "title": [
+            "Killfield reference",
+            "Killfield 参考项目"
+          ],
+          "body": [
+            "The course project drew on Killfield for the engine, Laika opponent and reference trainer. The original diagrams here illustrate the evaluation method.",
+            "课程项目的引擎、Laika 对手和参考训练器借鉴了 Killfield。本页使用原创示意图说明评测方法。"
+          ]
+        }
+      ],
+      "keywords": [
+        "Tank Trouble",
+        "Killfield",
+        "checkpoint",
+        "held-out maps",
+        "starting positions",
+        "60 Hz",
+        "强化学习",
+        "本地推理",
+        "留出地图",
+        "交换起点",
+        "策略选型",
+        "检查点"
+      ]
+    },
+    {
+      "id": "job-search-workflow",
+      "name": [
+        "Job Search Workflow",
+        "求职流水线（Job Search Workflow）"
+      ],
+      "date": [
+        "Dec 2026 · Web prototype",
+        "2026年12月 · 网页原型"
+      ],
+      "region": null,
+      "type": "personal",
+      "tech": "JavaScript, evidence scoring, task scheduling",
+      "summary": [
+        "Compare four job descriptions against one fictional profile, then use the task simulator to resume a waiting tab or choose a model for the next task.",
+        "用一份虚构简介对照四份岗位描述，查看每一分的依据。切到任务模拟，恢复等待中的标签页，或为下一项任务选择模型。"
+      ],
+      "background": [
+        "I designed the scoring rules and preparation tiers to decide where to spend review time. Coding agents implemented the interactive examples. Fit Lab runs the scoring formula locally. The task simulator illustrates how a reviewer could manage several tasks at once.",
+        "我设计了评分规则和准备分档，用来决定如何分配复核时间。编程智能体负责实现交互示例。Fit Lab 在本地运行评分公式，任务模拟则展示一种可以同时跟进多项任务的设计。"
+      ],
+      "work": [],
+      "boundary": [
+        "All examples are synthetic. This page uses no accounts, collects no applicant data and submits no applications.",
+        "全部示例均为虚构。本页不接入账号、不收集求职者资料，也不执行投递。"
+      ],
+      "sectionOrder": [
+        "workflow",
+        "background",
+        "scope"
+      ],
+      "keywords": [
+        "Fit Lab",
+        "JD",
+        "career-ops",
+        "resume",
+        "task simulator",
+        "browser tabs",
+        "pause",
+        "host",
+        "model selection",
+        "reasoning effort",
+        "岗位匹配",
+        "简历",
+        "证据",
+        "评分",
+        "分档",
+        "标签页",
+        "等待",
+        "恢复",
+        "任务模拟",
+        "宿主",
+        "模型选择",
+        "推理强度"
+      ]
+    },
+    {
       "id": "zooxr",
       "name": [
         "ZooXR",

@@ -76,7 +76,10 @@ function schoolDetail(school){
    </section>
   </article>`;
 }
-function entry(p, description=p.summary){return `<article class="entry"><div class="row"><h3><a href="#project/${esc(p.id)}">${esc(t(p.name))}</a></h3><span class="meta">${esc(t(p.date))}</span></div><div class="meta">${esc(t(places[p.region]))} · ${esc(t(types[p.type]))}</div><p>${esc(t(description))}</p><div class="tech">${esc(p.tech)}</div><a class="entry-link" href="#project/${esc(p.id)}">${label('Project overview','项目详情')}</a></article>`;}
+function projectContext(p) {
+  return [places[p.region], types[p.type]].filter(Boolean).map(value => esc(t(value))).join(' · ');
+}
+function entry(p, description=p.summary){return `<article class="entry"><div class="row"><h3><a href="#project/${esc(p.id)}">${esc(t(p.name))}</a></h3><span class="meta">${esc(t(p.date))}</span></div><div class="meta">${projectContext(p)}</div><p>${esc(t(description))}</p><div class="tech">${esc(p.tech)}</div><a class="entry-link" href="#project/${esc(p.id)}">${label('Project overview','项目详情')}</a></article>`;}
 function companyLogo(logo,className,{lazy=false}={}){if(!logo)return '';return `<img class="${className}" src="${esc(logo.src)}" width="${logo.width}" height="${logo.height}" alt="${esc(t(logo.alt))}" decoding="async"${lazy?' loading="lazy"':''}>`;}
 function internshipEntry(i,description=i.excerpt){const body=`<div class="row"><h3><a href="#internship/${esc(i.id)}">${esc(t(i.company))}</a></h3><span class="meta">${esc(t(i.date))}</span></div><div class="meta">${esc(t(i.place))} · ${esc(t(i.role))}</div><p>${esc(t(description))}</p><div class="tech">${esc(i.tech)}</div><a class="entry-link" href="#internship/${esc(i.id)}">${label('Internship overview','实习详情')}</a>`;return i.logo?`<article class="entry entry-with-logo"><div class="entry-body">${body}</div>${companyLogo(i.logo,'entry-logo',{lazy:true})}</article>`:`<article class="entry">${body}</article>`;}
 function overview(){const selectedInternships=CONTENT.selectedInternships.map(item=>{const internship=CONTENT.internships.find(i=>i.id===item.id);return internshipEntry(internship,item.description||internship.excerpt)}).join('');return `<section id="about" class="intro"><h2>${label('About me','关于我')}</h2><p>${label("I am a master's student in Computer Engineering at Columbia University. My interests include AI applications, full-stack software development, and data systems.",'我目前在 Columbia University（哥伦比亚大学）攻读 Computer Engineering（计算机工程）硕士，关注 AI 应用、全栈软件开发与数据系统。')}</p><p>${label('Before Columbia, I studied Computing and Software Systems at the University of Melbourne. My experience spans university projects and internships across China, Australia, and the United States.','此前，我在 The University of Melbourne（墨尔本大学）学习 Computing and Software Systems（计算与软件系统）。我的经历涵盖大学项目与实习，学习和工作足迹跨越中国、澳大利亚与美国。')}</p><p>${label('Here I share the projects I have worked on, my contributions, and what I learned along the way.','这里记录我参与的项目、具体贡献，以及一路积累的思考与经验。')}</p></section>${education()}<section id="selected-internships"><div class="row"><h2>${label('Selected internships','精选实习')}</h2><a class="entry-link" href="#internships">${label('View all internships','查看所有实习')}</a></div>${selectedInternships}</section><section id="selected"><div class="row"><h2>${label('Selected projects','精选项目')}</h2><a class="entry-link" href="#projects">${label('View all projects','查看所有项目')}</a></div>${CONTENT.selected.map(s=>{const p=CONTENT.projects.find(p=>p.id===s.id);return entry(p,s.description||p.summary)}).join('')}</section>`;}
@@ -91,7 +94,7 @@ function internshipAgentSkills(i){if(!i.agentSkills?.stages?.length)return '';re
 function internshipDelivery(i){if(!i.delivery?.steps?.length)return '';return `<section class="internship-delivery"><div class="internship-delivery-header"><p class="process-kicker">${label('Cross-functional delivery','跨职能交付')}</p><h3>${esc(t(i.delivery.heading))}</h3><p>${esc(t(i.delivery.intro))}</p></div><ol>${i.delivery.steps.map((step,index)=>`<li class="internship-delivery-step"><span aria-hidden="true">${String(index+1).padStart(2,'0')}</span><h4>${esc(t(step.title))}</h4><p>${esc(t(step.body))}</p></li>`).join('')}</ol></section>`;}
 function internshipDetail(id){const i=CONTENT.internships.find(item=>item.id===id);if(!i)return `<h2 tabindex="-1">${label('Internship not found','未找到实习')}</h2><a href="#internships">${label('Back to internships','返回实习列表')}</a>`;const background=i.background?`<section class="detail-section internship-background"><h3>${label('Background','项目背景')}</h3><p>${esc(t(i.background))}</p></section>`:'';const highlights=i.highlights?.length?`<section class="detail-section"><h3>${label('What I learned','关键收获')}</h3><ul class="internship-highlights">${i.highlights.map(item=>`<li>${esc(t(item))}</li>`).join('')}</ul></section>`:'';const gallery=i.gallery?.length?`<section class="detail-section"><h3>${label('Internship moments','实习记录')}</h3><div class="gallery-grid internship-gallery">${i.gallery.map(internshipImage).join('')}</div></section>`:'';const boundary=i.boundary?`<section class="detail-section internship-boundary"><h3>${label('Public case-study scope','公开案例范围')}</h3><p>${esc(t(i.boundary))}</p></section>`:'';const heading=i.logo?`<div class="detail-title-row"><h2 class="detail-heading" tabindex="-1">${esc(t(i.company))}</h2>${companyLogo(i.logo,'company-logo')}</div>`:`<h2 class="detail-heading" tabindex="-1">${esc(t(i.company))}</h2>`;return `<a class="back" href="#internships"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg>${label('Back to all internships','返回所有实习')}</a>${heading}<div class="detail-meta">${esc(t(i.date))}<br>${esc(t(i.place))} · ${esc(t(i.role))}${i.team?`<br>${label('Team','团队')}: ${esc(t(i.team))}`:''}<br>${esc(i.tech)}</div><p>${esc(t(i.summary))}</p>${background}${internshipWork(i)}${internshipAgentSkills(i)}${projectProcess(i)}${internshipDelivery(i)}${highlights}${gallery}${boundary}`;}
 function projects(){const options=(values,current)=>`<option value="all">${label('All','全部')}</option>`+Object.entries(values).map(([k,v])=>`<option value="${k}" ${current===k?'selected':''}>${esc(t(v))}</option>`).join('');return `<section><h2>${label('Projects','项目作品')}</h2><p class="page-intro">${label('Explore projects by location, context, or technology.','按地点、项目类型或技术关键词浏览项目。')}</p><div class="search-field"><label for="project-search">${label('Search projects','搜索项目')}</label><input id="project-search" type="search" value="${esc(filters.query)}" placeholder="${label('Name, technology, or keyword…','名称、技术栈或关键词…')}" autocomplete="off"></div><div class="filters"><label>${label('Location','地点')}<select id="region">${options(places,filters.region)}</select></label><label>${label('Project type','项目类型')}<select id="type">${options(types,filters.type)}</select></label></div><div class="filter-status"><div id="result-count" class="results" role="status" aria-live="polite"></div><button id="reset-filters">${label('Clear filters','清除筛选')}</button></div><div id="project-results"></div></section>`;}
-function matches(p){const tokens=filters.query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);const processText=(p.process?.stages||[]).flatMap(stage=>[...stage.label,...stage.title,...stage.body,...(stage.contribution||[]),...(stage.findings||[]).flat()]);const text=[...p.name,...p.summary,...(p.keywords||[]),p.tech,...(p.background||[]),...(p.work||[]).flat(),...processText,...places[p.region],...types[p.type],...p.date].join(' ').normalize('NFKC').toLowerCase();return (filters.region==='all'||filters.region===p.region)&&(filters.type==='all'||filters.type===p.type)&&tokens.every(token=>text.includes(token));}
+function matches(p){const tokens=filters.query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);const processText=(p.process?.stages||[]).flatMap(stage=>[...stage.label,...stage.title,...stage.body,...(stage.contribution||[]),...(stage.findings||[]).flat()]);const text=[...p.name,...p.summary,...(p.keywords||[]),p.tech,...(p.background||[]),...(p.work||[]).flat(),...processText,...(places[p.region] || []),...types[p.type],...p.date].join(' ').normalize('NFKC').toLowerCase();return (filters.region==='all'||filters.region===p.region)&&(filters.type==='all'||filters.type===p.type)&&tokens.every(token=>text.includes(token));}
 function updateResults(){const found=CONTENT.projects.filter(matches);document.querySelector('#result-count').textContent=t([`${found.length} of ${CONTENT.projects.length} projects`,`${found.length} / ${CONTENT.projects.length} 个项目`]);document.querySelector('#project-results').innerHTML=found.map(p=>entry(p)).join('')||`<p class="empty">${label('No matching projects. Try another keyword or clear the filters.','没有匹配的项目，请更换关键词或清除筛选。')}</p>`;}
 function journey(p){if(!p.journey?.length)return '';return `<section class="detail-section project-journey"><h3>${esc(t(p.journeyHeading||['Highlights & development','成果与实现']))}</h3>${p.journey.map(item=>`<article class="journey-entry"><h4>${esc(t(item.title))}</h4><p>${esc(t(item.body))}</p></article>`).join('')}</section>`;}
 function memberByline(p){if(!p.members?.length)return '';return `<br>${label('Members: ','成员：')}<span class="team-members">${p.members.map(member=>{const name=esc(t(member.name));const url=member.github||member.url;return url?`<a class="team-member-link" href="${esc(url)}" target="_blank" rel="noopener">${name}</a>`:name}).join(' · ')}</span>`;}
@@ -132,18 +135,60 @@ function processDiagram(diagram) {
   </a><figcaption>${esc(t(diagram.caption))}</figcaption></figure>`;
 }
 function projectProcess(p){if(!p.process?.stages?.length)return '';const copy=`<p class="process-kicker">${esc(t(p.process.kicker||['Design process','设计过程']))}</p><h3>${esc(t(p.process.heading))}</h3><p>${esc(t(p.process.intro))}</p>`;const header=p.process.badge?`<div class="process-header process-header-with-badge"><div class="process-header-copy">${copy}</div><img class="process-badge" src="${esc(p.process.badge.src)}" width="${p.process.badge.width}" height="${p.process.badge.height}" alt="${esc(t(p.process.badge.alt))}" decoding="async"></div>`:`<div class="process-header">${copy}</div>`;return `<section class="project-process">${header}${processDiagram(p.process.diagram)}<div class="process-stages">${p.process.stages.map((stage,index)=>`<article class="process-stage" id="process-${esc(stage.id)}"><div class="process-stage-marker" aria-hidden="true"><span>${String(index+1).padStart(2,'0')}</span></div><div class="process-stage-content"><p class="process-stage-label">${esc(t(stage.label))}</p><h4>${esc(t(stage.title))}</h4><p>${esc(t(stage.body))}</p>${stage.contribution?`<p class="process-contribution"><strong>${label('My contribution','我的贡献')}</strong><span>${esc(t(stage.contribution))}</span></p>`:''}${stage.findings?.length?`<ul class="process-findings">${stage.findings.map(finding=>`<li>${esc(t(finding))}</li>`).join('')}</ul>`:''}${stage.gallery?.length?`<div class="process-gallery">${stage.gallery.map(processMedia).join('')}</div>`:''}${demoVideo(stage.demo)}</div></article>`).join('')}</div></section>`;}
+// Load each interactive example only when its detail view is opened.
+const projectExamples = {
+  'gnome-analysis': () => import('./assets/projects/gnome-heist/analysis.js'),
+  'tank-analysis': () => import('./assets/projects/tank-maze/analysis.js'),
+  'fit-lab': () => import('./assets/projects/job-search-workflow/fit-lab.js'),
+  'workflow-tasks': () => import('./assets/projects/job-search-workflow/tasks.js'),
+};
+let jobExample = 'fit-lab';
+function projectWorkflow(id) {
+  if (id === 'meeting-transcribe') return `<section class="detail-section project-inline-demo"><h3>${label('Workflow demo','流程演示')}</h3><transcription-workflow lang="${language}"></transcription-workflow></section>`;
+  const demos = {
+    'gnome-heist': ['gnome-analysis'],
+    'tank-maze': ['tank-analysis'],
+    'job-search-workflow': ['fit-lab', 'workflow-tasks'],
+  }[id];
+  if (!demos) return '';
+  const choices = demos.length > 1 ? `<div class="example-switch" role="group" aria-label="${label('Workflow examples','流程示例')}">
+    <button type="button" aria-controls="fit-lab" aria-pressed="${jobExample === 'fit-lab'}">${label('Fit Lab','Fit Lab 岗位匹配')}</button>
+    <button type="button" aria-controls="workflow-tasks" aria-pressed="${jobExample === 'workflow-tasks'}">${label('Task simulator','任务模拟')}</button>
+  </div>` : '';
+  return `<section class="detail-section project-examples">${choices}${demos.map(tag =>
+    `<div id="${tag}" ${choices && jobExample !== tag ? 'hidden' : ''}><${tag} lang="${language}"></${tag}></div>`
+  ).join('')}</section>`;
+}
+function setupProjectExamples() {
+  const section = document.querySelector('.project-examples');
+  if (!section) return;
+  const panels = section.querySelectorAll(':scope > [id]');
+  const buttons = section.querySelectorAll('.example-switch button');
+  for (const panel of panels) {
+    projectExamples[panel.id]().catch(() => {
+      panel.textContent = t(['Example unavailable. Reload the page to try again.', '示例加载失败，请刷新页面重试。']);
+    });
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      jobExample = button.getAttribute('aria-controls');
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+      for (const panel of panels) panel.hidden = panel.id !== jobExample;
+    });
+  }
+}
 function detailSections(p){
  const sections={
   video:()=>featuredVideo(p),background:()=>`<div class="detail-section"><h3>${label('Background','项目背景')}</h3><p>${esc(t(p.background))}</p>${p.backgroundLink?`<a class="background-link" href="${esc(p.backgroundLink.url)}" target="_blank" rel="noopener">${esc(t(p.backgroundLink.label))}<span aria-hidden="true"> ↗</span></a>`:''}</div>`,mechanics:()=>projectMechanics(p),process:()=>projectProcess(p),
   product:()=>gallery(p,'product'),contributions:()=>p.work.length?`<div class="detail-section"><h3>${esc(t(p.workHeading||['Work & contribution','工作与贡献']))}</h3><ul>${p.work.map(w=>`<li>${esc(t(w))}</li>`).join('')}</ul></div>`:'',
-  demo:()=>demoVideo(p),youtube:()=>youtubeDemo(p),journey:()=>journey(p),architecture:()=>architecture(p),sequence:()=>requestSequence(p),prompts:()=>promptLibrary(p),workflow:()=>p.id==='meeting-transcribe' ? `<section class="detail-section project-inline-demo"><h3>${label('Workflow demo','流程演示')}</h3><transcription-workflow lang="${language}"></transcription-workflow></section>` : '' ,engineering:()=>gallery(p,'engineering'),team:()=>gallery(p,'team'),credits:()=>credits(p),
+  demo:()=>demoVideo(p),youtube:()=>youtubeDemo(p),journey:()=>journey(p),architecture:()=>architecture(p),sequence:()=>requestSequence(p),prompts:()=>promptLibrary(p),workflow:()=>projectWorkflow(p.id),engineering:()=>gallery(p,'engineering'),team:()=>gallery(p,'team'),credits:()=>credits(p),
   resources:()=>p.links?.length?`<div class="detail-section"><h3>${label('Resources','项目资源')}</h3>${p.links.map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(t(link.label))}</a>`).join(' · ')}</div>`:'',
   scope:()=>p.boundary?`<div class="detail-section"><h3>${label('Scope','展示范围')}</h3><p>${esc(t(p.boundary))}</p></div>`:''
  };
  const order=p.sectionOrder||(p.process?['background','workflow','process','resources','scope']:['background','workflow','contributions','product','demo','youtube','journey','architecture','engineering','team','resources','scope']);
  return order.map(key=>sections[key]()).join('');
 }
-function detail(id){const p=CONTENT.projects.find(x=>x.id===id);if(!p)return `<h2>${label('Project not found','未找到项目')}</h2><a href="#projects">${label('Back to projects','返回项目列表')}</a>`;return `<a class="back" href="#projects"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg>${label('Back to all projects','返回所有项目')}</a><div class="detail-title-row"><h2 class="detail-heading">${esc(t(p.name))}</h2>${p.logo?`<img class="project-logo" src="${esc(p.logo.src)}" width="${p.logo.width}" height="${p.logo.height}" alt="${esc(t(p.logo.alt))}" decoding="async">`:''}</div><div class="detail-meta">${esc(t(p.date))}<br>${esc(t(places[p.region]))} · ${esc(t(types[p.type]))}${p.team?`<br>${label('Team','团队')}: ${esc(t(p.team))}`:''}${memberByline(p)}<br>${esc(p.tech)}</div><p>${esc(t(p.summary))}</p>${projectDetailsContent(p)}`;}
+function detail(id){const p=CONTENT.projects.find(x=>x.id===id);if(!p)return `<h2>${label('Project not found','未找到项目')}</h2><a href="#projects">${label('Back to projects','返回项目列表')}</a>`;return `<a class="back" href="#projects"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg>${label('Back to all projects','返回所有项目')}</a><div class="detail-title-row"><h2 class="detail-heading" tabindex="-1">${esc(t(p.name))}</h2>${p.logo?`<img class="project-logo" src="${esc(p.logo.src)}" width="${p.logo.width}" height="${p.logo.height}" alt="${esc(t(p.logo.alt))}" decoding="async">`:''}</div><div class="detail-meta">${esc(t(p.date))}<br>${projectContext(p)}${p.team?`<br>${label('Team','团队')}: ${esc(t(p.team))}`:''}${memberByline(p)}<br>${esc(p.tech)}</div><p>${esc(t(p.summary))}</p>${projectDetailsContent(p)}`;}
 function projectDetailsContent(p) {
   const links = p.links || [];
   const video = p.youtubeDemo
@@ -191,6 +236,7 @@ function render({focusRoute=false}={}){
  profile();
  document.querySelector('#main').innerHTML=page==='education'?schoolDetail(school):page==='internships'?internships():page==='internship'?internshipDetail(id):page==='projects'?projects():page==='project'?detail(id):page==='contact'?contact():overview();
  document.querySelector('#footer').textContent=t(['Hao Chen · Personal website preview','Hao Chen · 个人网站预览']);
+ if(page==='project')setupProjectExamples();
  if(page==='internships'){
   updateInternshipResults();
   document.querySelector('#internship-search').addEventListener('input',e=>{internshipFilters.query=e.target.value;updateInternshipResults()});
@@ -206,7 +252,24 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 document.addEventListener('click',async e=>{const copy=e.target.closest('[data-copy]');if(copy&&CONTENT.wechat){try{await navigator.clipboard.writeText(CONTENT.wechat);copy.textContent=t(['Copied','已复制'])}catch{copy.textContent=t(['Select and copy the ID','请选中微信号复制'])}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const wc=document.querySelector('.wechat');wc?.classList.remove('open');document.querySelector('#wechat-toggle')?.setAttribute('aria-expanded','false');if(wc?.contains(document.activeElement))document.activeElement.blur()}});
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();document.querySelector('#main').focus();document.querySelector('#main').scrollIntoView()});
-window.addEventListener('hashchange',()=>{render({focusRoute:true});if(!route().id||route().page!=='overview')window.scrollTo(0,0)});
+window.addEventListener('hashchange', event => {
+  render({focusRoute:true});
+  const {page, id} = route();
+  if (page === 'overview' && id) return;
+  window.scrollTo(0, 0);
+  if (page === 'project') {
+    document.querySelector('#main .detail-heading')?.focus({preventScroll:true});
+    if (window.matchMedia('(max-width: 640px)').matches) document.querySelector('#main')?.scrollIntoView();
+  }
+  if (page === 'projects') {
+    const previous = new URL(event.oldURL).hash;
+    const card = Array.from(document.querySelectorAll('#project-results h3 a')).find(a => a.hash === previous);
+    if (card) {
+      card.focus({preventScroll:true});
+      card.closest('.entry').scrollIntoView({block:'nearest'});
+    }
+  }
+});
 setInterval(()=>{const bar=document.querySelector('#ms-fill');if(bar){const pct=progress().toFixed(1);bar.style.width=pct+'%';bar.parentElement.setAttribute('aria-valuenow',pct);document.querySelector('#ms-pct').textContent=pct+'%'}},60000);
 // Keep source order while allowing the next photo to occupy the shorter column.
 function galleryRowSpan(height,gap){return Math.ceil((height+gap)/(1+gap));}

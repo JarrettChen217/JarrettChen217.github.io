@@ -12,6 +12,12 @@ Run `python3 -m http.server 54839 --bind 127.0.0.1` in this directory, then open
 
 The navigation and About me section both link to [Between Frames](https://jarrettchen217.github.io/between-frames/). Set `CONTENT.photographyUrl` in `content.js` to change the destination or leave it empty to hide both entries. The gallery and portfolio deploy independently and share the `hao-language` preference on the same origin. The gallery preview server can override both links by injecting a `photography-preview` meta tag into a temporary copy of the portfolio.
 
+### Image viewer
+
+Education, internship and project detail pages use the Between Frames viewer. The PhotoSwipe 5.4.4 bundle, its MIT license, base stylesheet and `viewer.css` in `assets/viewer/` are local copies from the gallery’s `site/` directory. The portfolio works independently of the gallery deployment.
+
+`assets/viewer/portfolio.js` adapts the gallery’s `inspectFrame` to each page’s `[data-gallery-preview]` links in document order. Use the full image as the link destination, include dimensions on the thumbnail for raster files, and put the localized description in the figure caption. The original link still works with modifier keys or if PhotoSwipe is unavailable.
+
 ### Header brand
 
 The upper-left home link combines `assets/branding/hao-chen-header-96.png` (48px display avatar) with locally bundled Silkscreen lettering in `assets/branding/silkscreen-latin-700.woff2`. Three CSS-only pixel snowflakes animate around the avatar without moving the layout; they stop when the visitor requests reduced motion. The single `#overview` link remains keyboard-accessible and keeps the whole lockup clickable. At narrow widths, navigation occupies a separate row. The source avatar is kept in `photo-inbox/profile/hao-chen-pixel-header-source.png`.

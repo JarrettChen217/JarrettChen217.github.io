@@ -8,7 +8,21 @@ const copy = {
       { title: 'Advance', detail: 'Apply the action and update the state.' },
     ],
     localNote: 'The opponent needs a fresh decision on every tick. Local inference keeps the decision inside the loop and avoids a network round trip.',
+    training: 'Who should the policy train against?',
+    mixNote: 'Laika put the tank under pressure. A stationary target tested whether it would initiate a fight. A frozen copy of u19588 gave the learner a consistent sparring partner with its own play style. The percentages below are draw probabilities per game, so longer matches contribute more training steps.',
+    opponents: ['Laika', 'Stationary target', 'Frozen policy'],
+    runs: ['Game policy', 'Target trial', 'Mix A', 'Mix B', 'League'],
+    ab: 'Would more practice against the game’s own policy help? A and B both resumed from u19588. Each ran 3,000 PPO updates with the same map stream, seed and rewards. Each update collected 308 steps from 16 parallel games, for 14,784,000 decisions per run.',
+    test: 'A and B faced a frozen copy of u19588 on 100 development maps from both sides. Raising its training share from 10% to 40% helped only when both tanks took the most likely action.',
+    rates: 'Win share against u19588 in decisive games',
+    denominator: 'Each result covers 200 games. The percentages exclude simultaneous deaths and timeouts. Each mix ran with one training seed.',
+    league: 'What if the opponent pool kept growing?',
+    leagueResult: 'A separate run drew 80% of opponents from a pool of frozen policies. Once new snapshots joined, u19588 kept half of that pool’s weight and the newer snapshots split the rest. This run also increased the timeout penalty. It fired sooner but won only 66 of 200 games against u19588 with most-likely actions. Changing both settings left their individual effects unclear.',
     compare: 'Test from both starting positions',
+    heldout: 'A separate candidate, u33457, continued training with the 70/20/10 mix after the stationary-target trial. Both policies were frozen for evaluation on 200 held-out maps. The diagram illustrates one seat swap. The results combine both starts on every map.',
+    score: 'u33457 against u19588',
+    outcomes: ['Wins', 'Losses', 'Both destroyed', 'Timeouts'],
+    scoreNote: (wins, total, rate) => `u33457 won ${wins} of ${total} decisive games (${rate}%).`,
     mapTitle: 'Illustrative held-out map',
     startingPositions: 'Starting positions',
     starts: { a: 'Current at A', b: 'Current at B' },
@@ -32,7 +46,21 @@ const copy = {
       { title: '推进', detail: '执行动作并更新状态。' },
     ],
     localNote: '对手在每一步都需要重新决策。本地推理在循环内完成决策，省去网络往返。',
+    training: '应该让策略和谁对练？',
+    mixNote: 'Laika 持续施压，静止靶用来检验坦克会不会主动进攻。再把 u19588 的权重冻结，就能让新策略反复面对一个打法和自己相似、实力固定的对手。每局开始时按下列概率抽取对手，长对局贡献的训练步数更多。',
+    opponents: ['Laika', '静止靶', '冻结策略'],
+    runs: ['游戏版本', '静止靶实验', '配比 A', '配比 B', '历史模型池'],
+    ab: '多和自己过去的版本对练，能让新策略更强吗？A、B 两组都从 u19588 出发，保持地图序列、随机种子和奖励规则一致。每组进行 3,000 次 PPO 更新，每次从 16 个并行环境各采集 308 步，合计每组 14,784,000 次决策。',
+    test: '两组都在 100 张开发用地图上与冻结的 u19588 对战，每张地图交换起点再打一局。把训练时遇到 u19588 的概率从 10% 提到 40% 后，只有在双方都选最高概率动作时，B 组的胜率才更高。',
+    rates: '对阵 u19588 的胜率（仅计分出胜负的对局）',
+    denominator: '每项结果来自 200 局。计算胜率时排除同归于尽和超时的对局。每组只用一个训练种子。',
+    league: '如果不断加入新的陪练模型呢？',
+    leagueResult: '另一次实验有 80% 的概率抽到历史模型。新快照加入后，u19588 保留池内一半的抽取权重，其余快照平分另一半。这次还加重了超时惩罚。策略开火更早，但双方都选最高概率动作时，对阵 u19588 的 200 局只赢了 66 局。由于同时改了两项设置，无法单独判断各自的影响。',
     compare: '交换起点后再比较',
+    heldout: '另一路候选模型 u33457 在静止靶实验的基础上，以 70/20/10 的配比继续训练。评测时固定双方权重，在 200 张留出地图上各打两局。下图示意如何交换起点，战绩汇总了全部地图和两个起点的结果。',
+    score: 'u33457 对阵 u19588',
+    outcomes: ['胜', '负', '同归于尽', '超时'],
+    scoreNote: (wins, total, rate) => `分出胜负的 ${total} 局中，u33457 赢了 ${wins} 局（${rate}%）。`,
     mapTitle: '留出地图示意',
     startingPositions: '双方起点',
     starts: { a: '现有策略从 A 出发', b: '现有策略从 B 出发' },
@@ -48,6 +76,39 @@ const copy = {
     reason: '双方在留出的地图上对战并交换起点。两种动作选择方式下，新检查点都未显示出稳定优势。',
   },
 };
+
+// Training probabilities per episode. A/B and the league were separate runs from u19588.
+const mixes = [[100, 0, 0], [80, 20, 0], [70, 20, 10], [40, 20, 40], [15, 5, 80]];
+// Development panel: wins and losses against u19588 for A and B, respectively.
+const development = { likely: [[73, 84], [74, 68]], sample: [[78, 82], [69, 93]] };
+// Held-out panel: u33457 wins, losses, double deaths and timeouts, across both seats.
+const results = { likely: [168, 179, 23, 30], sample: [181, 169, 37, 13] };
+const winShare = (wins, losses) => (100 * wins / (wins + losses)).toFixed(1);
+
+function trainingPanel(c) {
+  return `<section class="training">
+    <h3>${c.training}</h3>
+    <p>${c.mixNote}</p>
+    <table class="mixes">
+      <thead><tr><td></td>${c.opponents.map(name => `<th scope="col">${name}</th>`).join('')}</tr></thead>
+      <tbody>${mixes.map((row, i) => `<tr><th scope="row">${c.runs[i]}</th>
+        ${row.map(value => `<td style="--share:${value}%">${value}%</td>`).join('')}
+      </tr>`).join('')}</tbody>
+    </table>
+    <p>${c.ab}</p>
+    <p>${c.test}</p>
+    <table class="rates">
+      <caption>${c.rates}</caption>
+      <thead><tr><td></td><th scope="col">${c.runs[2]}</th><th scope="col">${c.runs[3]}</th></tr></thead>
+      <tbody>${Object.entries(development).map(([mode, pairs]) => `<tr>
+        <th scope="row">${c.modes[mode].label}</th>
+        ${pairs.map(([w,l]) => `<td><b>${winShare(w,l)}%</b> <span>${w}/${w+l}</span></td>`).join('')}
+      </tr>`).join('')}</tbody>
+    </table>
+    <p class="note">${c.denominator}</p>
+    <details><summary>${c.league}</summary><p>${c.leagueResult}</p></details>
+  </section>`;
+}
 
 const styles = `
   :host{display:block;container-type:inline-size;color:#303b42}
@@ -71,6 +132,30 @@ const styles = `
   .loop b{color:#2f5062;font-size:13px}
   .loop .inference{background:#e7f2f5}
   .local-note{margin:8px 0 22px;color:#435a69}
+  .training{margin:26px 0}
+  .training p,.heldout{margin:9px 0;color:#435a69}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.4}
+  caption{text-align:left;font-weight:650;color:#355365;padding-bottom:5px}
+  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #dce6eb}
+  th{font-weight:600;color:#355365}
+  th:first-child{text-align:left;padding-left:0}
+  .mixes tbody td{--bar:#396b84;padding-bottom:12px;background:linear-gradient(to right,var(--bar) var(--share),#e6edf1 var(--share)) left bottom 5px / 100% 4px no-repeat;border-inline:6px solid white;padding-inline:0}
+  .mixes tbody td:nth-child(3){--bar:#ad742e}
+  .mixes tbody td:nth-child(4){--bar:#458277}
+  .rates{margin-bottom:4px}
+  .rates span,.note,.score p{font-size:12px;color:#526c7c}
+  .rates span{display:inline-block;margin-left:5px}
+  details{margin:15px 0}
+  summary{color:#355365;font-size:14px;font-weight:650;cursor:pointer}
+  .score{margin-top:12px;border-top:1px solid #cfdae2;padding-top:12px}
+  .score dl{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;margin:6px 0;color:#435a69}
+  .score dd{margin:0;font-size:20px;font-weight:650;color:#355365;font-variant-numeric:tabular-nums}
+  @container(max-width:420px){
+    th,td{font-size:12px;padding-inline:3px}
+    .mixes tbody td{border-inline-width:3px}
+    .rates span{display:block;margin:0}
+    .score dl{grid-template-columns:1fr 1fr;gap:5px}
+  }
   .comparison{border:1px solid #c8d7e0;border-radius:10px;background:#f6f9fb;padding:13px}
   .comparison h4{margin-bottom:9px}
   .comparison-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
@@ -171,8 +256,10 @@ class TankAnalysis extends HTMLElement {
         </ol>
       </div>
       <p class="local-note">${content.localNote}</p>
+      ${trainingPanel(content)}
       <div class="comparison">
         <h4>${content.compare}</h4>
+        <p class="heldout">${content.heldout}</p>
         <div class="comparison-grid">
           <figure>
             <figcaption>${content.mapTitle}</figcaption>
@@ -182,8 +269,8 @@ class TankAnalysis extends HTMLElement {
               <span class="start start-b" aria-hidden="true">B</span>
             </div>
             <ul class="map-legend" role="list" aria-live="polite" aria-atomic="true">
-              <li><b data-current></b> ${content.current}</li>
-              <li><b data-candidate></b> ${content.candidate}</li>
+              <li><b data-current></b> ${content.current} · u19588</li>
+              <li><b data-candidate></b> ${content.candidate} · u33457</li>
             </ul>
           </figure>
           <div class="controls">
@@ -198,6 +285,7 @@ class TankAnalysis extends HTMLElement {
             <p class="mode-description" aria-live="polite"></p>
           </div>
         </div>
+        <div class="score" aria-live="polite" aria-atomic="true"></div>
       </div>
       <div class="decision">
         <h4>${content.decision}</h4>
@@ -215,7 +303,14 @@ class TankAnalysis extends HTMLElement {
       shadowRoot.querySelector('[data-candidate]').textContent = candidate;
     };
     const updateMode = () => {
-      shadowRoot.querySelector('.mode-description').textContent = content.modes[actionMode].detail;
+      const mode = content.modes[actionMode];
+      shadowRoot.querySelector('.mode-description').textContent = mode.detail;
+      const counts = results[actionMode];
+      const [wins, losses] = counts;
+      shadowRoot.querySelector('.score').innerHTML = `
+        <h4>${content.score} · ${mode.label}</h4>
+        <dl>${counts.map((n, i) => `<div><dt>${content.outcomes[i]}</dt><dd>${n}</dd></div>`).join('')}</dl>
+        <p>${content.scoreNote(wins, wins + losses, winShare(wins, losses))}</p>`;
     };
     shadowRoot.querySelector('[data-start]').addEventListener('change', event => {
       currentStart = event.target.value;

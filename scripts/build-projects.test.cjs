@@ -249,7 +249,7 @@ test('VitalGuard publishes the proposal-to-prototype journey with verified media
  assert.match(vitalguard.boundary[0],/prototype/i);
 });
 test('youtube demo rejects untrusted URLs, mismatched IDs and incomplete translations',()=>{
- for(const change of [{videoId:'bad id'},{embedUrl:'https://evil.example/embed/eip1ze0U0Ns'},{embedUrl:'https://www.youtube.com/embed/_Nbhr87wm8I'},{url:'http://youtu.be/eip1ze0U0Ns'},{url:'https://youtu.be/_Nbhr87wm8I'},{title:{en:'English only'}},{linkLabel:{zh:'仅中文'}}]){
+ for(const change of [{caption:{en:'Only one language'}},{videoId:'bad id'},{embedUrl:'https://evil.example/embed/eip1ze0U0Ns'},{embedUrl:'https://www.youtube.com/embed/_Nbhr87wm8I'},{url:'http://youtu.be/eip1ze0U0Ns'},{url:'https://youtu.be/_Nbhr87wm8I'},{title:{en:'English only'}},{linkLabel:{zh:'仅中文'}}]){
   const doc=fixture();doc.projects.find(p=>p.id==='avl-visualisation').youtubeDemo={...youtubeDemo(),...change};assert.throws(()=>run(doc),/youtubeDemo/);
  }
 });
@@ -371,7 +371,10 @@ test('Tetress publishes a bounded bilingual two-stage course case study with lin
  const vm=require('node:vm');const doc=fixture();const project=run(doc).projects.find(item=>item.id==='tetress');
  assert.ok(project);
  assert.deepEqual(project.name,['Tetress — A* Search & MCTS Game Agent','Tetress — A* 搜索与 MCTS 博弈智能体']);
- assert.deepEqual(project.date,['March 2024 to May 2024 · University of Melbourne · COMP30024 Artificial Intelligence · Semester 1, 2024','2024年3月 – 2024年5月 · 墨尔本大学 · COMP30024 Artificial Intelligence · 2024年第一学期']);
+ assert.deepEqual(project.date,['Mar – May 2024','2024年3–5月']);
+ assert.deepEqual(project.context,['University of Melbourne','墨尔本大学']);
+ assert.equal(project.course,'COMP30024');
+ assert.match(project.background[0],/Semester 1, 2024/);
  assert.deepEqual(project.team,['ByteBrainers','ByteBrainers']);
  assert.deepEqual(project.members,[
   {name:['Hao Chen','Hao Chen'],url:'https://github.com/JarrettChen217'},
@@ -403,19 +406,39 @@ test('Tetress publishes a bounded bilingual two-stage course case study with lin
  assert.match(html,/Tetress — A\* 搜索与 MCTS 博弈智能体/);assert.match(html,/UCB 引导的节点选择/);assert.ok(!html.includes('MCTS selection, expansion'));
 });
 
-test('the three public case studies keep course media out and leave Overview unchanged', () => {
+test('game demos match their catalogue videos and leave Overview unchanged', () => {
   const { projects, selected } = run(fixture());
   const ids = ['gnome-heist', 'tank-maze', 'job-search-workflow'];
   for (const id of ids) {
     const project = projects.find(p => p.id === id);
     assert.ok(project, id);
-    assert.equal(project.sectionOrder[0], 'workflow');
+    if (id === 'job-search-workflow') {
+      assert.equal(project.sectionOrder[0], 'workflow');
+      assert.equal(project.youtubeDemo, undefined);
+    } else {
+      const order = ['background', 'youtube', 'journey', 'workflow', 'contributions'];
+      assert.deepEqual(project.sectionOrder.slice(0, order.length), order);
+      const video = project.youtubeDemo;
+      assert.equal(video.url, project.links.find(link => link.url.startsWith('https://youtu.be/')).url);
+      assert.ok(video.caption.every(Boolean));
+    }
     assert.ok(!selected.some(item => item.id === id));
-    for (const key of ['play', 'gallery', 'demo', 'featuredVideo', 'youtubeDemo', 'links']) {
+    for (const key of ['play', 'gallery', 'demo', 'featuredVideo']) {
       assert.equal(project[key], undefined);
     }
   }
   const tank = projects.find(p => p.id === 'tank-maze');
+  assert.deepEqual(tank.links.map(link => link.url), [
+    'https://jarrettchen217.github.io/tank-trouble-reconstruction/',
+    'https://youtu.be/Jfh3qYhDdbU',
+    'https://github.com/JarrettChen217/tank-trouble-reconstruction'
+  ]);
+  const gnome = projects.find(p => p.id === 'gnome-heist');
+  assert.deepEqual(gnome.links.map(link => link.url), [
+    'https://youtu.be/aJv4QYbh3c8',
+    'https://gnome-heist-playtest.jarrett-chen217.workers.dev/?farmer=agent'
+  ]);
+  assert.equal(projects.find(p => p.id === 'job-search-workflow').links, undefined);
   assert.match(tank.credits[0].title.join(' '), /Killfield/);
   assert.equal(projects.find(p => p.id === 'job-search-workflow').region, null);
 });
@@ -426,4 +449,20 @@ test('a project may explicitly omit its location but cannot silently lose it', (
   assert.equal(run(doc).projects[0].region, null);
   delete doc.projects[0].region;
   assert.throws(() => run(doc), /invalid region/);
+});
+
+test('project dates stay separate from bilingual context and course codes', () => {
+  const doc = fixture();
+  for (const p of run(doc).projects) {
+    assert.ok(p.date.every(date => !date.includes('·')), p.id);
+    assert.ok(p.context || p.region, p.id);
+  }
+  const p = doc.projects[0];
+  p.context = {en: 'Columbia University'};
+  assert.throws(() => run(doc), /context: both en and zh/);
+  delete p.context;
+  assert.throws(() => run(doc), /course: provide a course code/);
+  delete p.course;
+  p.typeLabel = {zh: '导师指导项目'};
+  assert.throws(() => run(doc), /typeLabel: both en and zh/);
 });

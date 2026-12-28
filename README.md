@@ -55,6 +55,10 @@ Internship photos use responsive WebP derivatives in `assets/internships/`. Publ
 
 Projects have stable `id` values, bilingual names/descriptions/dates, `region`, `type`, `tech`, `keywords`, and `published` status. `published: false` keeps a draft out of the generated browser data. It does NOT make the YAML private if this repository is published, so never store secrets or private documents there.
 
+Keep `date` limited to the project period. Cards and detail pages show the bilingual `context` (school or project focus), optional `course` code and project type together. If context is omitted, the location appears there when available. Use a bilingual `typeLabel` for a more specific description such as “Mentored project”. The `region` and `type` fields still control the filters.
+
+Cards show the project overview, playable demo, first resource and YouTube video when available. Set `linkPlacement: top` to use the first four distinct `links` in their listed order on both the card and detail page. Mention access restrictions in both translations of the link label.
+
 After editing:
 
 ```sh

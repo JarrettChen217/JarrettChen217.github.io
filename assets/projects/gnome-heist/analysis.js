@@ -1,5 +1,17 @@
 const copy = {
   en: {
+    finale: 'Caught on the last night. Did I still win?',
+    finding: 'Three deliveries win the heist. Four make it perfect. When the December player got caught after three deliveries, even I had trouble telling they had won. I put the overall result first and the final encounter underneath. Try the three endings covered by the browser tests.',
+    choose: 'What happens on night four?',
+    night: n => `Night ${n}`,
+    home: 'Delivered',
+    victory: 'Victory',
+    perfect: 'Perfect heist',
+    endings: {
+      caught: { label: 'Caught', detail: 'The farmer caught you on night four. The three gnomes already home still count.' },
+      empty: { label: 'Returned empty-handed', detail: 'You came back empty-handed. The first three deliveries secured the win.' },
+      fourth: { label: 'Delivered a fourth', detail: 'You brought home a gnome every night, earning a perfect result.' },
+    },
     title: 'Where will the farmer defend?',
     caseName: 'Fictional farm',
     clues: 'Visible clues',
@@ -8,7 +20,7 @@ const copy = {
       { name: 'Orchard path', clue: 'Fresh tracks' },
       { name: 'Locked shed', clue: 'The door is barred' },
     ],
-    defense: 'The farmer uses these clues to choose where to defend. Switch the model response to see which position is selected.',
+    defense: 'The playtest used the rule-based farmer. In this example, a language model can also propose a defense. Change its response to see when the rules take over.',
     switchLabel: 'Model response',
     model: 'Model proposal',
     rule: 'Rule alternative',
@@ -46,6 +58,18 @@ const copy = {
     },
   },
   zh: {
+    finale: '第四晚被抓，整局还算赢吗？',
+    finding: '带回三个地精就赢，四个才是完美通关。12 月的试玩中，玩家前三晚各带回一个，第四晚被抓。那一刻，连我都没看出来这局已经赢了。于是我把整局结果放到最上面，再解释最后一晚的遭遇。下方可以切换浏览器测试覆盖的三种结局。',
+    choose: '第四晚发生了什么？',
+    night: n => `第 ${n} 晚`,
+    home: '已带回',
+    victory: '胜利',
+    perfect: '完美通关',
+    endings: {
+      caught: { label: '被抓', detail: '第四晚被农夫抓住，前三晚带回的三个地精依然计分。' },
+      empty: { label: '空手返回', detail: '第四晚空手而归，前三晚带回的三个地精已经足够获胜。' },
+      fourth: { label: '带回第四个', detail: '四晚各带回一个地精，达成完美通关。' },
+    },
     title: '农夫会在哪里布防？',
     caseName: '虚构农场',
     clues: '可见线索',
@@ -54,7 +78,7 @@ const copy = {
       { name: '果园小路', clue: '有新鲜的脚印' },
       { name: '上锁的棚屋', clue: '门已闩上' },
     ],
-    defense: '农夫根据这些线索决定在哪里布防。切换模型响应，看看最终选中哪个防守位置。',
+    defense: '那次诱敌试玩用的是规则版农夫。在这个示例里，语言模型也可以提出防守方案。切换模型响应，看看何时会由规则接手。',
     switchLabel: '模型响应',
     model: '模型提议',
     rule: '规则备选',
@@ -101,6 +125,17 @@ const styles = `
   h3{font-size:clamp(18px,3.6cqi,20px);font-weight:650}
   h4{font-size:14px}
   p{line-height:1.6}
+  .ending{margin-bottom:30px}
+  .ending>p{margin:8px 0 14px;color:#435a69;font-size:14px}
+  .verdict{padding:15px;border:1px solid #c9d9dd;border-radius:10px;background:#f5f9fa}
+  .verdict h4{font-size:18px;color:#275c52}
+  .verdict p{font-size:13px;color:#435a69;margin:4px 0 12px}
+  .nights{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .nights div{border-top:3px solid #598b80;padding:6px 9px;background:#e3f0ec;color:#275c52;font-size:12px;line-height:1.5}
+  .nights dd{font-weight:650}
+  .nights [data-result=caught]{border-color:#b28640;background:#f8eedb;color:#724708}
+  .nights [data-result=empty]{border-color:#8ca6b6;background:#e8eff4;color:#355365}
+  @container(max-width:500px){.nights{grid-template-columns:repeat(2,1fr)}}
   .scene{margin:13px 0 7px;border:1px solid #c9d9dd;border-radius:10px;overflow:hidden;background:#f5f9fa}
   .scene figcaption{display:flex;gap:4px 15px;justify-content:space-between;flex-wrap:wrap;padding:9px 14px;background:#edf4f5;color:#435b68;font-size:12px;border-bottom:1px solid #c9d9dd}
   .scene figcaption strong{color:#355365;font-weight:650}
@@ -167,6 +202,15 @@ const styles = `
 `;
 
 let selectedOutcome = 'valid';
+let selectedEnding = 'caught';
+
+function choices(name, options, selected) {
+  return Object.entries(options).map(([value, option]) => `
+    <label>
+      <input type="radio" name="${name}" value="${value}" ${value === selected ? 'checked' : ''}>
+      <span>${option.label}</span>
+    </label>`).join('');
+}
 
 class GnomeAnalysis extends HTMLElement {
   constructor() {
@@ -181,6 +225,21 @@ class GnomeAnalysis extends HTMLElement {
 
     shadowRoot.innerHTML = `
       <style>${styles}</style>
+      <section class="ending">
+        <h3>${content.finale}</h3>
+        <p>${content.finding}</p>
+        <fieldset>
+          <legend>${content.choose}</legend>
+          <div class="options">${choices('ending', content.endings, selectedEnding)}</div>
+        </fieldset>
+        <div class="verdict" aria-live="polite" aria-atomic="true">
+          <h4></h4>
+          <p></p>
+          <dl class="nights">
+            ${[1,2,3,4].map(n => `<div><dt>${content.night(n)}</dt><dd>${content.home}</dd></div>`).join('')}
+          </dl>
+        </div>
+      </section>
       <h3>${content.title}</h3>
       <figure class="scene" role="group" aria-labelledby="clues-name">
         <figcaption>
@@ -196,15 +255,9 @@ class GnomeAnalysis extends HTMLElement {
         </ul>
       </figure>
       <p class="defense">${content.defense}</p>
-      <fieldset>
+      <fieldset class="response">
         <legend>${content.switchLabel}</legend>
-        <div class="options">
-          ${Object.entries(content.outcomes).map(([value, outcome]) => `
-            <label>
-              <input type="radio" name="response" value="${value}" ${value === selectedOutcome ? 'checked' : ''}>
-              <span>${outcome.label}</span>
-            </label>`).join('')}
-        </div>
+        <div class="options">${choices('response', content.outcomes, selectedOutcome)}</div>
       </fieldset>
       <div class="plans">
         <div class="plan" role="group" aria-labelledby="model-name">
@@ -250,7 +303,20 @@ class GnomeAnalysis extends HTMLElement {
       }
     };
 
-    shadowRoot.querySelector('fieldset').addEventListener('change', event => {
+    const updateEnding = () => {
+      const ending = content.endings[selectedEnding];
+      const last = shadowRoot.querySelector('.nights div:last-child');
+      last.dataset.result = selectedEnding;
+      last.querySelector('dd').textContent = ending.label;
+      shadowRoot.querySelector('.verdict h4').textContent = selectedEnding === 'fourth' ? content.perfect : content.victory;
+      shadowRoot.querySelector('.verdict p').textContent = ending.detail;
+    };
+    shadowRoot.querySelector('.ending fieldset').addEventListener('change', event => {
+      selectedEnding = event.target.value;
+      updateEnding();
+    });
+    updateEnding();
+    shadowRoot.querySelector('.response').addEventListener('change', event => {
       selectedOutcome = event.target.value;
       populate(true);
     });

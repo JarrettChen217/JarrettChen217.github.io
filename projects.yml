@@ -24,59 +24,122 @@ projects:
   - id: gnome-heist
     published: true
     name: {en: Gnome Heist, zh: Gnome Heist（地精夜袭）}
-    date: {en: Nov – Dec 2026 · Columbia University · COMS E6998, zh: 2026年11月 – 12月 · 哥伦比亚大学 · COMS E6998}
+    date: {en: Nov – Dec 2026, zh: 2026年11–12月}
+    context: {en: Columbia University, zh: 哥伦比亚大学}
+    course: COMS E6998
+    linkPlacement: top
+    links:
+      - label: {en: 'YouTube · 5:00', zh: 'YouTube · 5:00'}
+        url: https://youtu.be/aJv4QYbh3c8
+      - label: {en: Playtest (Columbia email required), zh: 在线试玩（需哥大邮箱）}
+        url: https://gnome-heist-playtest.jarrett-chen217.workers.dev/?farmer=agent
+    youtubeDemo:
+      videoId: aJv4QYbh3c8
+      embedUrl: https://www.youtube.com/embed/aJv4QYbh3c8
+      url: https://youtu.be/aJv4QYbh3c8
+      title: {en: Gnome Heist four-night gameplay demo, zh: Gnome Heist 四夜潜行演示}
+      linkLabel: {en: Watch on YouTube, zh: 在 YouTube 观看}
+      caption:
+        en: At 2:44, watch how the rule-based farmer reacts to the tracks. I kept this earlier recording so you can compare it with the changes below. The map pause and five-room tutorial came later.
+        zh: 从 2:44 开始，看看按规则行动的农夫如何根据脚印布防。我保留了这段较早的录屏，方便对照下文的改动。查看地图时暂停游戏和五关教程都是后来才加的。
     region: ny
     type: academic
     tech: TypeScript, Cloudflare Workers, LLM evaluation
-    keywords: [browser game, farmer, model call, invalid action, timeout, rule-based fallback, offline evaluation, 浏览器游戏, 农夫, 模型调用, 无效行动, 超时, 规则回退, 离线评测]
+    keywords: [browser game, playtesting, onboarding, tutorial, alarm, diversion, victory, farmer, model call, invalid action, timeout, rule-based fallback, offline evaluation, 浏览器游戏, 试玩, 新手引导, 教程, 警报, 诱饵, 结算, 农夫, 模型调用, 无效行动, 超时, 规则回退, 离线评测]
     summary:
-      en: A farmer reads overnight clues to plan the next night’s defense. See which plan takes effect when the model responds, times out or proposes an invalid move.
-      zh: 农夫根据夜里留下的线索安排下一晚的防守。切换模型正常响应、超时和行动无效三种情况，看看最终采用哪套方案。
+      en: You have four nights to steal garden gnomes. Each morning, the farmer studies the tracks you left and decides where to defend the next night.
+      zh: 你有四个夜晚潜入农场，偷走花园里的地精。每天清晨，农夫会根据你留下的脚印决定下一晚在哪里布防。
     background:
-      en: For my individual final project in COMS E6998, I designed the opponent and specified how the browser game should handle failed model calls. Coding agents implemented the game. My instructor reviewed the design and classmates gave feedback after playtesting.
-      zh: 这是我在 COMS E6998 的个人期末项目。我设计对手策略，明确浏览器游戏如何处理模型调用失败，由编程智能体实现。老师点评了设计，同学在试玩后提供反馈。
-    workHeading: {en: How I designed the offline comparison, zh: 我如何设计离线对照}
+      en: I wanted players to fear a lamp on the first night and set it off on purpose by the fourth. For my individual COMS E6998 final, I kept the same farm across all four nights so players could learn its layout and spot new defenses. I directed the game design, chose how the farmer should react and reviewed the builds. Coding agents implemented the game.
+      zh: 我希望玩家第一晚看见警报灯会绕开它，到了第四晚却会故意触发它。这是我在 COMS E6998 的个人期末项目。四晚都在同一座农场里，玩家有机会记住路线，也能发现农夫新增的防守设施。我负责游戏设计、农夫的决策规则和版本验收，编程智能体负责实现。
+    journeyHeading: {en: What changed after playtesting, zh: 试玩之后，我改了什么}
+    journey:
+      - title: {en: Three entrances to the same farm, zh: 三个入口通往同一座农场}
+        body:
+          en: In the November prototype, the three entrances looked like a choice of maps. A player recognized a gnome but needed my help to get it home. The revised game pauses on the first map so all three exits are visible together. Once you pick up a gnome, the prompt tells you to press E at an open hedge. Only then does the delivery count go up.
+          zh: 11 月试玩原型时，三个入口容易让人以为是在选三张地图。玩家认出了地精，却需要我提示才知道该把它带去哪儿。新版第一次展开地图时会暂停游戏，让人看清三个出口的相对位置。拿到地精后，提示会引导玩家到敞开的树篱缺口按 E，送出地精才计分。
+      - title: {en: An alarm became a decoy, zh: 玩家把警报灯当成了诱饵}
+        body:
+          en: In a December playtest with the rule-based farmer, a player set off the southwest lamp to lure him away from a gnome in the northwest. Two more alarms in the courtyard redirected him. The farmer caught the player in the courtyard. The log showed the alarms, but it could not tell me when the player started opening the gate. I kept the timing and saved a question for the next test. Where does the player expect the farmer to go after the second alarm?
+          zh: 12 月的一次试玩里，玩家想拿西北角的地精，故意触发西南角的灯把农夫引开。随后庭院的灯又响了两次，按规则行动的农夫转向庭院，玩家最终被抓。记录能还原警报顺序，却看不出玩家何时开始按键开门。我保留了原来的开门时长。下次试玩时，我想先问一句，第二次警报响起后，你猜农夫会去哪儿？
+      - title: {en: Teaching the escape before changing the difficulty, zh: 先让玩家学会脱身，再考虑降低难度}
+        body:
+          en: At the classroom showcase I stayed quiet and watched. It was easy to go straight to Play and miss the tutorial. When an Easy mode came up, I chose to keep the detection ranges and teach the available moves first. New players now start in five skippable practice rooms. At the kennel they tap Space four times to escape the dog, then press F to throw a bone. Browser tests cover both actions. I still want to see a newcomer use the bone without a hint.
+          zh: 课堂展示时，我在旁边观察，没有出声提示。玩家很容易直接点「开始」，错过教程。有人建议加简单模式，我担心缩短侦测距离会改变潜行路线，于是先保留原有难度，把五关可跳过的练习放到首次进入游戏时。犬舍关让玩家连按四次空格挣脱，再按 F 扔骨头引开狗。浏览器测试验证了这两个操作，新玩家能否在无人提示时主动用上骨头，还要再观察。
+    workHeading: {en: Which defense actually reached the player?, zh: 玩家真正遇到的是哪套防守？}
     work:
       - en: I specified 12 fixed inputs covering three mornings in each of four scenarios. The model and the rule baseline get the same map, visible clues and board state each time.
         zh: 我设计了四组情境，每组取三个清晨，共 12 个固定输入。每次对照时，模型和规则基线看到相同的地图、线索和棋盘状态。
       - en: I separated the model’s response from the action the Cloudflare Worker applies. Counting a fallback as a model decision would give the model credit for a move the rules chose.
         zh: 我把模型回复与 Cloudflare Worker 最终采用的行动分开记录。如果把回退也算作模型决策，就会把规则选出的行动归功于模型。
+      - en: In a separate technical check, the rules chose a lamp and the model added a camera to that plan. The game applied both. The next playtest needs to establish whether a player notices the camera and changes course.
+        zh: 在一次单独的技术验证里，规则方案只买了一盏灯，模型方案还多买了一台摄像头。游戏按模型方案装上了两样设施。下一轮试玩要观察的是，玩家能否注意到新增的摄像头，又会不会因此改道。
     boundary:
-      en: The example uses a fictional morning. The course playtest and original evaluation cases remain private.
-      zh: 上方演示使用虚构的清晨场景。课程试玩和原始评测样例不公开。
-    sectionOrder: [workflow, background, contributions, scope]
+      en: The examples illustrate the end screen and a fictional morning. The original evaluation cases remain private. The hosted playtest requires a Columbia email address.
+      zh: 交互示例展示结算逻辑和一个虚构的清晨场景，原始评测样例不公开。在线试玩需使用哥大邮箱验证。
+    sectionOrder: [background, youtube, journey, workflow, contributions, scope]
 
   - id: tank-maze
     published: true
     name: {en: Tank Maze, zh: Tank Maze（坦克迷宫）}
-    date: {en: Oct – Nov 2026 · Columbia University · COMS E6998, zh: 2026年10月 – 11月 · 哥伦比亚大学 · COMS E6998}
+    date: {en: Oct – Nov 2026, zh: 2026年10–11月}
+    context: {en: Columbia University, zh: 哥伦比亚大学}
+    course: COMS E6998
+    linkPlacement: top
+    links:
+      - label: {en: Play in browser, zh: 在线试玩}
+        url: https://jarrettchen217.github.io/tank-trouble-reconstruction/
+      - label: {en: 'YouTube · 4:45', zh: 'YouTube · 4:45'}
+        url: https://youtu.be/Jfh3qYhDdbU
+      - label: {en: GitHub (access required), zh: GitHub（需权限）}
+        url: https://github.com/JarrettChen217/tank-trouble-reconstruction
+    youtubeDemo:
+      videoId: Jfh3qYhDdbU
+      embedUrl: https://www.youtube.com/embed/Jfh3qYhDdbU
+      url: https://youtu.be/Jfh3qYhDdbU
+      title: {en: Tank Maze gameplay and reinforcement learning demo, zh: Tank Maze 对战与强化学习演示}
+      linkLabel: {en: Watch on YouTube, zh: 在 YouTube 观看}
+      caption:
+        en: Watch how the opponent navigates the maze. Then swap the starting positions below to see how I checked whether one policy had an advantage from the start.
+        zh: 先看对手如何在迷宫里走位，再在下方交换双方起点，看看我怎样区分策略优势和起点优势。
     region: ny
     type: academic
     tech: Reinforcement learning, PPO, local inference
-    keywords: [Tank Trouble, Killfield, checkpoint, held-out maps, starting positions, 60 Hz, 强化学习, 本地推理, 留出地图, 交换起点, 策略选型, 检查点]
+    keywords: [Tank Trouble, Killfield, Laika, Proximal Policy Optimization, self-play, frozen opponents, league, u19588, u33457, checkpoint, held-out maps, starting positions, 60 Hz, 强化学习, 近端策略优化, 自博弈, 对手配比, 静止靶, 冻结策略, 本地推理, 留出地图, 交换起点, 策略选型, 检查点]
     summary:
-      en: A real-time opponent picks an action locally on every tick. Swap starting positions on a held-out map to see how I compared two PPO policies.
-      zh: 实时对手在游戏循环的每一步都要在本地选动作。在留出地图上交换双方起点，看看我如何比较两版 PPO 策略并决定保留哪一版。
+      en: Drive a tank through a maze and dodge shells that bounce off walls. Your opponent runs a reinforcement learning policy locally, choosing a move on every tick.
+      zh: 驾驶坦克穿过迷宫，躲开从墙面反弹的炮弹。对手在本地运行强化学习策略，游戏循环的每一步都要选出一个动作。
     background:
-      en: Tank Maze was my individual midterm project for COMS E6998, based on Tank Trouble. I defined the requirements and acceptance criteria, chose the policy and playtested the Mac build before accepting it. Coding agents handled implementation. My instructor and classmates gave design and playtest feedback.
-      zh: Tank Maze 是我在 COMS E6998 的个人期中项目，参考了 Tank Trouble。我设定需求和验收标准，负责策略选型，并在试玩后验收了 Mac 版。编程智能体负责实现，老师和同学提供了设计点评和试玩反馈。
-    workHeading: {en: Why I kept the existing policy, zh: 为什么保留原策略}
+      en: For my individual COMS E6998 midterm, I wanted a Tank Trouble opponent that could make a decision on every tick of a 60 Hz game. I chose local inference, set the acceptance criteria and playtested the Mac build. Coding agents implemented the game and ran the experiments. I reviewed the results and chose which policy to ship.
+      zh: Tank Maze 是我在 COMS E6998 的个人期中项目，灵感来自 Tank Trouble。我希望对手能在 60 Hz 的游戏循环中每一步都做出决策，因此选择了本地推理。我设定验收标准并试玩 Mac 版，编程智能体负责实现和运行实验。我根据评测结果决定游戏采用哪一版策略。
+    journeyHeading: {en: How the tank learned to fight, zh: 坦克如何学会对战}
+    journey:
+      - title: {en: Learning from simulated matches, zh: 在模拟对局中生成训练数据}
+        body:
+          en: Each training round generated fresh experience. One network head chose among 18 combinations of movement, steering and firing. The other estimated the expected return from that position. Proximal Policy Optimization (PPO) used the difference between outcomes and expectations to favor better moves. A clipped objective (ε = 0.2) limited the incentive to change action probabilities too sharply in one update.
+          zh: 训练数据来自模拟器里不断产生的新对局。网络有两个输出头。策略头从移动、转向和开火组成的 18 种动作中采样，价值头估计从当前局面出发能获得的回报。近端策略优化（PPO）根据实际表现与预期的差距调整动作概率。训练时对目标函数中的概率比做裁剪（ε = 0.2），减少一次更新把策略改得过猛的风险。
+      - title: {en: A tank that never fired back, zh: 静止靶暴露了什么问题？}
+        body:
+          en: The game’s Hybrid policy, u19588, accumulated 96.5 million training decisions against Laika, a planner that pursues the player, aims bank shots and dodges shells. Against a stationary target, the same policy timed out in 7 of 20 test games without firing once. Giving stationary targets a 20% chance of appearing in training cut those silent games to 4, but wins against Laika fell from 20 to 15 in a separate 20-game check.
+          zh: 游戏里的 Hybrid 策略 u19588 一直和 Laika 对练，累计做了约 9,653 万次训练决策。Laika 会追击、瞄准反弹路径并躲避炮弹。可换成一动不动的靶子后，u19588 在 20 局诊断中有 7 局直到超时都没开一炮。把训练中遇到静止靶的概率提到 20% 后，同一组测试里没开炮的对局降到 4 局，但另一组对阵 Laika 的 20 局测试中，胜场从 20 降到了 15。
+    workHeading: {en: Why I kept u19588 in the game, zh: 为什么游戏最终保留了 u19588}
     work:
-      - en: The local PPO policy had already replaced an external baseline. I compared the next checkpoint with that policy on maps reserved for evaluation. Swapping sides gave both versions the same chance to benefit from a favorable start.
-        zh: 本地 PPO 策略此前已替换外部基线。我让新检查点和当时使用的策略在专门留作评测的地图上对战。双方交换起点，都有机会利用更有利的出生位置。
-      - en: Across both starting positions on the held-out maps, the newer checkpoint showed no consistent advantage, whether choosing the most probable action or sampling. I kept the existing policy.
-        zh: 在这组留出地图上交换双方起点后，无论选取概率最高的动作，还是按概率采样，新检查点都没有显示出稳定优势。因此我保留了原策略。
+      - en: The newer policy lost more games than it won when both sides picked their most likely action. Sampling reversed that result. I wanted an improvement that held up under both ways of choosing actions.
+        zh: 双方都选概率最高的动作时，新策略输多赢少。改成按概率采样，结果又反了过来。我希望看到的提升能经得起这两种选法的检验。
+      - en: Against Laika on the same held-out maps, u33457 fired earlier on average but won 345 of 400 games. The existing u19588 won 371 of 400. I kept u19588, which had already replaced the external v17b baseline.
+        zh: 在同一批留出地图上对阵 Laika，u33457 平均开火更早，但 400 局赢了 345 局，现有的 u19588 则赢了 371 局。因此我保留了此前已替代外部基线 v17b 的 u19588。
     credits:
       - title: {en: Killfield reference, zh: Killfield 参考项目}
         body:
           en: The course project drew on Killfield for the engine, Laika opponent and reference trainer. The original diagrams here illustrate the evaluation method.
           zh: 课程项目的引擎、Laika 对手和参考训练器借鉴了 Killfield。本页使用原创示意图说明评测方法。
-    sectionOrder: [workflow, background, contributions, credits]
+    sectionOrder: [background, youtube, journey, workflow, contributions, credits]
 
   - id: job-search-workflow
     published: true
     name: {en: Job Search Workflow, zh: 求职流水线（Job Search Workflow）}
-    date: {en: Dec 2026 · Web prototype, zh: 2026年12月 · 网页原型}
+    date: {en: Dec 2026, zh: 2026年12月}
+    context: {en: Web prototype, zh: 网页原型}
     region: null
     type: personal
     tech: JavaScript, evidence scoring, task scheduling
@@ -96,7 +159,9 @@ projects:
   - id: zooxr
     published: true
     name: {en: ZooXR, zh: ZooXR（跨设备动物园）}
-    date: {en: Feb – Apr 2026 · Columbia University · COMS W4172, zh: 2026年2月 – 2026年4月 · 哥伦比亚大学 · COMS W4172}
+    date: {en: Feb – Apr 2026, zh: 2026年2–4月}
+    context: {en: Columbia University, zh: 哥伦比亚大学}
+    course: COMS W4172
     region: ny
     type: academic
     tech: Unity, ARKit, iOS, JSON, Meta Quest 3
@@ -223,7 +288,8 @@ projects:
   - id: meeting-transcribe
     published: true
     name: {en: Meeting Transcribe — LLM Transcription and Minutes Pipeline, zh: Meeting Transcribe（大模型转录与纪要流程）}
-    date: {en: 'Jun 2026 – Oct 2026', zh: '2026年6月 – 2026年10月'}
+    date: {en: Jun – Oct 2026, zh: 2026年6–10月}
+    context: {en: Agent skill, zh: 智能体技能}
     region: ny
     type: personal
     tech: Python, uv, Claude Code, Codex
@@ -282,7 +348,9 @@ projects:
   - id: dance-xr
     published: true
     name: {en: Dance XR — VR Dance Practice System, zh: Dance XR（VR 舞蹈练习系统）}
-    date: {en: Apr 2026 – May 2026 · Columbia University team project · COMS W4172, zh: 2026年4月 – 2026年5月 · 哥伦比亚大学团队项目 · COMS W4172}
+    date: {en: Apr – May 2026, zh: 2026年4–5月}
+    context: {en: Columbia University, zh: 哥伦比亚大学}
+    course: COMS W4172
     members:
       - name: {en: Yihe An, zh: Yihe An}
         url: https://github.com/YihAn011
@@ -392,7 +460,8 @@ projects:
   - id: agent-ai
     published: true
     name: {en: Agent AI, zh: Agent AI（文档问答助手）}
-    date: {en: '2026 — ongoing', zh: '2026年 — 持续开发'}
+    date: {en: 2026 – Present, zh: 2026年至今}
+    context: {en: Study assistant, zh: 学习助手}
     region: ny
     type: personal
     tech: React, Node.js, LangChain, MCP, SerpAPI
@@ -556,7 +625,8 @@ projects:
   - id: social-ai
     published: true
     name: {en: SocialAI, zh: SocialAI（AI 社交平台）}
-    date: {en: Dec 2025 – Mar 2026 · Maintenance in Jun 2026, zh: 2025年12月 – 2026年3月 · 2026年6月维护}
+    date: {en: Dec 2025 – Mar 2026, zh: 2025年12月 – 2026年3月}
+    context: {en: Social platform, zh: 社交平台}
     region: ny
     type: academic
     tech: React, Go, Elasticsearch, Google Cloud Storage, Docker
@@ -733,6 +803,7 @@ projects:
     published: true
     name: {en: Online Food Ordering, zh: Online Food Ordering（在线订餐系统）}
     date: {en: Dec 2025 – Feb 2026, zh: 2025年12月 – 2026年2月}
+    context: {en: Full-stack web app, zh: 全栈网页应用}
     region: ny
     type: academic
     tech: Java, Spring Boot, Spring Security, Spring Data JDBC, PostgreSQL, Caffeine, React, Docker Compose
@@ -883,7 +954,9 @@ projects:
   - id: vitalguard
     published: true
     name: {en: VitalGuard AI, zh: VitalGuard AI（AIoT 可穿戴健康洞察原型）}
-    date: {en: 'Sep 2025 – Dec 2025', zh: '2025年9月 – 2025年12月'}
+    date: {en: Sep – Dec 2025, zh: 2025年9–12月}
+    context: {en: Columbia University, zh: 哥伦比亚大学}
+    course: EECS E4764
     region: ny
     type: academic
     tech: ESP32, MicroPython, MAX30102, HDC1080, ADXL345, FSR402, Flask, OpenAI API
@@ -1046,7 +1119,8 @@ projects:
   - id: spiresight
     published: true
     name: {en: SpireSight, zh: SpireSight（桌面截图助手）}
-    date: {en: May 2026 – Jun 2026, zh: 2026年5月 – 2026年6月}
+    date: {en: May – Jun 2026, zh: 2026年5–6月}
+    context: {en: Desktop assistant, zh: 桌面助手}
     region: ny
     type: personal
     tech: Python
@@ -1316,7 +1390,9 @@ projects:
       width: 380
       height: 236
       alt: {en: Wombat team mark, zh: Wombat 团队标识}
-    date: {en: 'Feb 2025 – Aug 2025', zh: '2025年2月 – 2025年8月'}
+    date: {en: Feb – Aug 2025, zh: 2025年2–8月}
+    context: {en: University of Melbourne, zh: 墨尔本大学}
+    course: SWEN90009 / SWEN90014
     region: au
     type: team
     team: {en: Team025 Wombat, zh: Team025 Wombat}
@@ -1512,7 +1588,9 @@ projects:
       width: 300
       height: 300
       alt: {en: Algorithms in Action project mark, zh: Algorithms in Action 项目标识}
-    date: {en: 'Aug 2024 – Oct 2024', zh: '2024年8月 – 2024年10月'}
+    date: {en: Aug – Oct 2024, zh: 2024年8–10月}
+    context: {en: University of Melbourne, zh: 墨尔本大学}
+    course: COMP30022
     region: au
     type: team
     team: {en: Static Sound, zh: Static Sound}
@@ -1695,7 +1773,9 @@ projects:
   - id: midas-curse-unity
     published: true
     name: {en: 'Midas Curse — Unity Survival Game', zh: 'Midas Curse（Unity 生存游戏）'}
-    date: {en: 'Aug 2023 – early Nov 2023', zh: '2023年8月 – 2023年11月初'}
+    date: {en: Aug – Nov 2023, zh: 2023年8–11月}
+    context: {en: University of Melbourne, zh: 墨尔本大学}
+    course: COMP30019
     region: au
     type: team
     team: {en: Cosmic Creators, zh: Cosmic Creators}
@@ -1966,7 +2046,8 @@ projects:
   - id: mur-simulation
     published: true
     name: {en: 'ROS AI Vehicle — Simulation Infrastructure', zh: 'ROS AI 智能小车 — 仿真基础设施'}
-    date: {en: 'Sep 2024 – Nov 2024', zh: '2024年9月 – 2024年11月'}
+    date: {en: Sep – Nov 2024, zh: 2024年9–11月}
+    typeLabel: {en: Mentored project, zh: 导师指导项目}
     region: au
     type: team
     team: {en: Mentored collaboration with Johnson Tong, zh: 与导师 Johnson Tong 协作}
@@ -2038,7 +2119,9 @@ projects:
   - id: tetress
     published: true
     name: {en: 'Tetress — A* Search & MCTS Game Agent', zh: 'Tetress — A* 搜索与 MCTS 博弈智能体'}
-    date: {en: 'March 2024 to May 2024 · University of Melbourne · COMP30024 Artificial Intelligence · Semester 1, 2024', zh: '2024年3月 – 2024年5月 · 墨尔本大学 · COMP30024 Artificial Intelligence · 2024年第一学期'}
+    date: {en: Mar – May 2024, zh: 2024年3–5月}
+    context: {en: University of Melbourne, zh: 墨尔本大学}
+    course: COMP30024
     region: au
     type: academic
     team: {en: ByteBrainers, zh: ByteBrainers}
@@ -2053,8 +2136,8 @@ projects:
       en: 'Co-developed a two-stage AI project for Tetress: A*-based heuristic planning for a single-player task, followed by an MCTS game agent with heuristic move ordering and adaptive time allocation.'
       zh: 与 Jiayi Sun 共同完成的两阶段 AI 项目：先以基于 A* 的启发式搜索规划单人任务，再构建结合启发式落子排序与动态时间分配的 MCTS 博弈智能体。
     background:
-      en: Tetress is an 11×11 toroidal strategy game in which players place tetrominoes and completed rows or columns clear. This two-person University of Melbourne COMP30024 Artificial Intelligence project by ByteBrainers connected a planning task with adversarial play on the same game model.
-      zh: Tetress 是一款基于 11×11 环面棋盘的策略游戏：玩家放置四格骨牌，填满的行或列会被清除。ByteBrainers 在墨尔本大学 COMP30024 Artificial Intelligence 课程中以两人合作的形式，在同一游戏模型上衔接了规划任务与对抗博弈。
+      en: Tetress is an 11×11 toroidal strategy game in which players place tetrominoes and completed rows or columns clear. In Semester 1, 2024, our two-person team ByteBrainers took on this project for COMP30024 Artificial Intelligence at the University of Melbourne. We connected a planning task with adversarial play on the same game model.
+      zh: Tetress 是一款基于 11×11 环面棋盘的策略游戏：玩家放置四格骨牌，填满的行或列会被清除。2024 年第一学期，ByteBrainers 在墨尔本大学 COMP30024 Artificial Intelligence 课程中以两人合作的形式，在同一游戏模型上衔接了规划任务与对抗博弈。
     workHeading: {en: Collaboration & contribution, zh: 协作与贡献}
     work:
       - en: The overall project and reports were co-developed by Hao Chen and Jiayi Sun.
@@ -2135,7 +2218,9 @@ projects:
   - id: dictionary-server
     published: true
     name: {en: Distributed Dictionary Server, zh: Distributed Dictionary Server（分布式字典服务器）}
-    date: {en: 'Aug 2025', zh: '2025年8月'}
+    date: {en: Aug 2025, zh: 2025年8月}
+    context: {en: University of Melbourne, zh: 墨尔本大学}
+    course: COMP90015
     region: au
     type: academic
     tech: Java, TCP sockets, ThreadPoolExecutor, Swing, JSON
@@ -2155,7 +2240,8 @@ projects:
   - id: autonomous-delivery
     published: true
     name: {en: Autonomous Delivery App, zh: 自主配送应用}
-    date: {en: 'Mar 2026 – Apr 2026', zh: '2026年3月 – 2026年4月'}
+    date: {en: Mar – Apr 2026, zh: 2026年3–4月}
+    context: {en: Delivery app, zh: 配送应用}
     region: ny
     type: academic
     tech: React, TypeScript, Google Places, Google Maps, Java, Spring Boot, Spring Security, Spring Data JDBC, PostgreSQL, Docker Compose, nginx
@@ -2292,7 +2378,9 @@ projects:
   - id: daisyworld
     published: true
     name: {en: 'DaisyWorld — Exploring Emergence', zh: 'DaisyWorld（探索涌现与环境反馈）'}
-    date: {en: 'May 2025', zh: '2025年5月'}
+    date: {en: May 2025, zh: 2025年5月}
+    context: {en: University of Melbourne, zh: 墨尔本大学}
+    course: SWEN90004
     region: au
     type: academic
     members:
@@ -2325,7 +2413,8 @@ projects:
   - id: mini-spotify
     published: true
     name: {en: Mini Spotify, zh: Mini Spotify（Android 音乐客户端）}
-    date: {en: 'Mar 2026 – Present', zh: '2026年3月 – 至今'}
+    date: {en: Mar 2026 – Present, zh: 2026年3月 – 至今}
+    context: {en: Android app, zh: Android 应用}
     region: ny
     type: academic
     tech: Kotlin, Jetpack Compose, Room, Retrofit, ExoPlayer
@@ -2345,7 +2434,9 @@ projects:
   - id: java-concurrency
     published: true
     name: {en: Mine Automation Verification — Java Concurrency, zh: 矿山自动化验证 — Java 并发、JBMC 与 Jazzer}
-    date: {en: 'Nov 2025 – Dec 2025', zh: '2025年11月 – 2025年12月'}
+    date: {en: Nov – Dec 2025, zh: 2025年11–12月}
+    context: {en: Columbia University, zh: 哥伦比亚大学}
+    course: CSEE W6863
     region: ny
     type: academic
     tech: Java 17, Maven, JUnit 5, JBMC, Jazzer, JaCoCo

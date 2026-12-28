@@ -193,3 +193,19 @@ header .languages{flex-shrink:0}
   border-color: currentColor;
   font-weight: 650;
 }
+
+/* Project cards share their title and context layout with the detail view. */
+.project-entry .row,.project-heading{gap:2px 16px;flex-wrap:nowrap}
+.project-heading{flex:1;min-width:0}
+.project-entry h3,.project-heading .detail-heading{overflow-wrap:anywhere}
+.project-date{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.project-entry .meta,.project-entry .tech,.project-date,.detail-title-row + .detail-meta{color:#586f7b}
+.project-context{margin-top:2px}
+.entry-links{display:flex;flex-wrap:wrap;gap:3px 17px;margin-top:8px;font-size:13px;line-height:1.65}
+.entry-links a{font-size:inherit;font-weight:500;overflow-wrap:anywhere}
+.entry-links a span{white-space:nowrap}
+@media(max-width:640px){
+  .project-entry .row,.project-heading{display:block}
+  .project-date{display:block}
+  .entry-links{gap:4px 13px}
+}

@@ -36,14 +36,383 @@ const PROJECTS = {
   ],
   "projects": [
     {
+      "id": "gnome-heist",
+      "name": [
+        "Gnome Heist",
+        "Gnome Heist（地精夜袭）"
+      ],
+      "date": [
+        "Nov – Dec 2026",
+        "2026年11–12月"
+      ],
+      "region": "ny",
+      "type": "academic",
+      "tech": "TypeScript, Cloudflare Workers, LLM evaluation",
+      "summary": [
+        "You have four nights to steal garden gnomes. Each morning, the farmer studies the tracks you left and decides where to defend the next night.",
+        "你有四个夜晚潜入农场，偷走花园里的地精。每天清晨，农夫会根据你留下的脚印决定下一晚在哪里布防。"
+      ],
+      "background": [
+        "I wanted players to fear a lamp on the first night and set it off on purpose by the fourth. For my individual COMS E6998 final, I kept the same farm across all four nights so players could learn its layout and spot new defenses. I directed the game design, chose how the farmer should react and reviewed the builds. Coding agents implemented the game.",
+        "我希望玩家第一晚看见警报灯会绕开它，到了第四晚却会故意触发它。这是我在 COMS E6998 的个人期末项目。四晚都在同一座农场里，玩家有机会记住路线，也能发现农夫新增的防守设施。我负责游戏设计、农夫的决策规则和版本验收，编程智能体负责实现。"
+      ],
+      "work": [
+        [
+          "I specified 12 fixed inputs covering three mornings in each of four scenarios. The model and the rule baseline get the same map, visible clues and board state each time.",
+          "我设计了四组情境，每组取三个清晨，共 12 个固定输入。每次对照时，模型和规则基线看到相同的地图、线索和棋盘状态。"
+        ],
+        [
+          "I separated the model’s response from the action the Cloudflare Worker applies. Counting a fallback as a model decision would give the model credit for a move the rules chose.",
+          "我把模型回复与 Cloudflare Worker 最终采用的行动分开记录。如果把回退也算作模型决策，就会把规则选出的行动归功于模型。"
+        ],
+        [
+          "In a separate technical check, the rules chose a lamp and the model added a camera to that plan. The game applied both. The next playtest needs to establish whether a player notices the camera and changes course.",
+          "在一次单独的技术验证里，规则方案只买了一盏灯，模型方案还多买了一台摄像头。游戏按模型方案装上了两样设施。下一轮试玩要观察的是，玩家能否注意到新增的摄像头，又会不会因此改道。"
+        ]
+      ],
+      "context": [
+        "Columbia University",
+        "哥伦比亚大学"
+      ],
+      "course": "COMS E6998",
+      "workHeading": [
+        "Which defense actually reached the player?",
+        "玩家真正遇到的是哪套防守？"
+      ],
+      "journey": [
+        {
+          "title": [
+            "Three entrances to the same farm",
+            "三个入口通往同一座农场"
+          ],
+          "body": [
+            "In the November prototype, the three entrances looked like a choice of maps. A player recognized a gnome but needed my help to get it home. The revised game pauses on the first map so all three exits are visible together. Once you pick up a gnome, the prompt tells you to press E at an open hedge. Only then does the delivery count go up.",
+            "11 月试玩原型时，三个入口容易让人以为是在选三张地图。玩家认出了地精，却需要我提示才知道该把它带去哪儿。新版第一次展开地图时会暂停游戏，让人看清三个出口的相对位置。拿到地精后，提示会引导玩家到敞开的树篱缺口按 E，送出地精才计分。"
+          ]
+        },
+        {
+          "title": [
+            "An alarm became a decoy",
+            "玩家把警报灯当成了诱饵"
+          ],
+          "body": [
+            "In a December playtest with the rule-based farmer, a player set off the southwest lamp to lure him away from a gnome in the northwest. Two more alarms in the courtyard redirected him. The farmer caught the player in the courtyard. The log showed the alarms, but it could not tell me when the player started opening the gate. I kept the timing and saved a question for the next test. Where does the player expect the farmer to go after the second alarm?",
+            "12 月的一次试玩里，玩家想拿西北角的地精，故意触发西南角的灯把农夫引开。随后庭院的灯又响了两次，按规则行动的农夫转向庭院，玩家最终被抓。记录能还原警报顺序，却看不出玩家何时开始按键开门。我保留了原来的开门时长。下次试玩时，我想先问一句，第二次警报响起后，你猜农夫会去哪儿？"
+          ]
+        },
+        {
+          "title": [
+            "Teaching the escape before changing the difficulty",
+            "先让玩家学会脱身，再考虑降低难度"
+          ],
+          "body": [
+            "At the classroom showcase I stayed quiet and watched. It was easy to go straight to Play and miss the tutorial. When an Easy mode came up, I chose to keep the detection ranges and teach the available moves first. New players now start in five skippable practice rooms. At the kennel they tap Space four times to escape the dog, then press F to throw a bone. Browser tests cover both actions. I still want to see a newcomer use the bone without a hint.",
+            "课堂展示时，我在旁边观察，没有出声提示。玩家很容易直接点「开始」，错过教程。有人建议加简单模式，我担心缩短侦测距离会改变潜行路线，于是先保留原有难度，把五关可跳过的练习放到首次进入游戏时。犬舍关让玩家连按四次空格挣脱，再按 F 扔骨头引开狗。浏览器测试验证了这两个操作，新玩家能否在无人提示时主动用上骨头，还要再观察。"
+          ]
+        }
+      ],
+      "journeyHeading": [
+        "What changed after playtesting",
+        "试玩之后，我改了什么"
+      ],
+      "youtubeDemo": {
+        "videoId": "aJv4QYbh3c8",
+        "embedUrl": "https://www.youtube.com/embed/aJv4QYbh3c8",
+        "url": "https://youtu.be/aJv4QYbh3c8",
+        "title": [
+          "Gnome Heist four-night gameplay demo",
+          "Gnome Heist 四夜潜行演示"
+        ],
+        "linkLabel": [
+          "Watch on YouTube",
+          "在 YouTube 观看"
+        ],
+        "caption": [
+          "At 2:44, watch how the rule-based farmer reacts to the tracks. I kept this earlier recording so you can compare it with the changes below. The map pause and five-room tutorial came later.",
+          "从 2:44 开始，看看按规则行动的农夫如何根据脚印布防。我保留了这段较早的录屏，方便对照下文的改动。查看地图时暂停游戏和五关教程都是后来才加的。"
+        ]
+      },
+      "boundary": [
+        "The examples illustrate the end screen and a fictional morning. The original evaluation cases remain private. The hosted playtest requires a Columbia email address.",
+        "交互示例展示结算逻辑和一个虚构的清晨场景，原始评测样例不公开。在线试玩需使用哥大邮箱验证。"
+      ],
+      "sectionOrder": [
+        "background",
+        "youtube",
+        "journey",
+        "workflow",
+        "contributions",
+        "scope"
+      ],
+      "keywords": [
+        "browser game",
+        "playtesting",
+        "onboarding",
+        "tutorial",
+        "alarm",
+        "diversion",
+        "victory",
+        "farmer",
+        "model call",
+        "invalid action",
+        "timeout",
+        "rule-based fallback",
+        "offline evaluation",
+        "浏览器游戏",
+        "试玩",
+        "新手引导",
+        "教程",
+        "警报",
+        "诱饵",
+        "结算",
+        "农夫",
+        "模型调用",
+        "无效行动",
+        "超时",
+        "规则回退",
+        "离线评测"
+      ],
+      "linkPlacement": "top",
+      "links": [
+        {
+          "label": [
+            "YouTube · 5:00",
+            "YouTube · 5:00"
+          ],
+          "url": "https://youtu.be/aJv4QYbh3c8"
+        },
+        {
+          "label": [
+            "Playtest (Columbia email required)",
+            "在线试玩（需哥大邮箱）"
+          ],
+          "url": "https://gnome-heist-playtest.jarrett-chen217.workers.dev/?farmer=agent"
+        }
+      ]
+    },
+    {
+      "id": "tank-maze",
+      "name": [
+        "Tank Maze",
+        "Tank Maze（坦克迷宫）"
+      ],
+      "date": [
+        "Oct – Nov 2026",
+        "2026年10–11月"
+      ],
+      "region": "ny",
+      "type": "academic",
+      "tech": "Reinforcement learning, PPO, local inference",
+      "summary": [
+        "Drive a tank through a maze and dodge shells that bounce off walls. Your opponent runs a reinforcement learning policy locally, choosing a move on every tick.",
+        "驾驶坦克穿过迷宫，躲开从墙面反弹的炮弹。对手在本地运行强化学习策略，游戏循环的每一步都要选出一个动作。"
+      ],
+      "background": [
+        "For my individual COMS E6998 midterm, I wanted a Tank Trouble opponent that could make a decision on every tick of a 60 Hz game. I chose local inference, set the acceptance criteria and playtested the Mac build. Coding agents implemented the game and ran the experiments. I reviewed the results and chose which policy to ship.",
+        "Tank Maze 是我在 COMS E6998 的个人期中项目，灵感来自 Tank Trouble。我希望对手能在 60 Hz 的游戏循环中每一步都做出决策，因此选择了本地推理。我设定验收标准并试玩 Mac 版，编程智能体负责实现和运行实验。我根据评测结果决定游戏采用哪一版策略。"
+      ],
+      "work": [
+        [
+          "The newer policy lost more games than it won when both sides picked their most likely action. Sampling reversed that result. I wanted an improvement that held up under both ways of choosing actions.",
+          "双方都选概率最高的动作时，新策略输多赢少。改成按概率采样，结果又反了过来。我希望看到的提升能经得起这两种选法的检验。"
+        ],
+        [
+          "Against Laika on the same held-out maps, u33457 fired earlier on average but won 345 of 400 games. The existing u19588 won 371 of 400. I kept u19588, which had already replaced the external v17b baseline.",
+          "在同一批留出地图上对阵 Laika，u33457 平均开火更早，但 400 局赢了 345 局，现有的 u19588 则赢了 371 局。因此我保留了此前已替代外部基线 v17b 的 u19588。"
+        ]
+      ],
+      "context": [
+        "Columbia University",
+        "哥伦比亚大学"
+      ],
+      "course": "COMS E6998",
+      "workHeading": [
+        "Why I kept u19588 in the game",
+        "为什么游戏最终保留了 u19588"
+      ],
+      "journey": [
+        {
+          "title": [
+            "Learning from simulated matches",
+            "在模拟对局中生成训练数据"
+          ],
+          "body": [
+            "Each training round generated fresh experience. One network head chose among 18 combinations of movement, steering and firing. The other estimated the expected return from that position. Proximal Policy Optimization (PPO) used the difference between outcomes and expectations to favor better moves. A clipped objective (ε = 0.2) limited the incentive to change action probabilities too sharply in one update.",
+            "训练数据来自模拟器里不断产生的新对局。网络有两个输出头。策略头从移动、转向和开火组成的 18 种动作中采样，价值头估计从当前局面出发能获得的回报。近端策略优化（PPO）根据实际表现与预期的差距调整动作概率。训练时对目标函数中的概率比做裁剪（ε = 0.2），减少一次更新把策略改得过猛的风险。"
+          ]
+        },
+        {
+          "title": [
+            "A tank that never fired back",
+            "静止靶暴露了什么问题？"
+          ],
+          "body": [
+            "The game’s Hybrid policy, u19588, accumulated 96.5 million training decisions against Laika, a planner that pursues the player, aims bank shots and dodges shells. Against a stationary target, the same policy timed out in 7 of 20 test games without firing once. Giving stationary targets a 20% chance of appearing in training cut those silent games to 4, but wins against Laika fell from 20 to 15 in a separate 20-game check.",
+            "游戏里的 Hybrid 策略 u19588 一直和 Laika 对练，累计做了约 9,653 万次训练决策。Laika 会追击、瞄准反弹路径并躲避炮弹。可换成一动不动的靶子后，u19588 在 20 局诊断中有 7 局直到超时都没开一炮。把训练中遇到静止靶的概率提到 20% 后，同一组测试里没开炮的对局降到 4 局，但另一组对阵 Laika 的 20 局测试中，胜场从 20 降到了 15。"
+          ]
+        }
+      ],
+      "journeyHeading": [
+        "How the tank learned to fight",
+        "坦克如何学会对战"
+      ],
+      "youtubeDemo": {
+        "videoId": "Jfh3qYhDdbU",
+        "embedUrl": "https://www.youtube.com/embed/Jfh3qYhDdbU",
+        "url": "https://youtu.be/Jfh3qYhDdbU",
+        "title": [
+          "Tank Maze gameplay and reinforcement learning demo",
+          "Tank Maze 对战与强化学习演示"
+        ],
+        "linkLabel": [
+          "Watch on YouTube",
+          "在 YouTube 观看"
+        ],
+        "caption": [
+          "Watch how the opponent navigates the maze. Then swap the starting positions below to see how I checked whether one policy had an advantage from the start.",
+          "先看对手如何在迷宫里走位，再在下方交换双方起点，看看我怎样区分策略优势和起点优势。"
+        ]
+      },
+      "sectionOrder": [
+        "background",
+        "youtube",
+        "journey",
+        "workflow",
+        "contributions",
+        "credits"
+      ],
+      "credits": [
+        {
+          "title": [
+            "Killfield reference",
+            "Killfield 参考项目"
+          ],
+          "body": [
+            "The course project drew on Killfield for the engine, Laika opponent and reference trainer. The original diagrams here illustrate the evaluation method.",
+            "课程项目的引擎、Laika 对手和参考训练器借鉴了 Killfield。本页使用原创示意图说明评测方法。"
+          ]
+        }
+      ],
+      "keywords": [
+        "Tank Trouble",
+        "Killfield",
+        "Laika",
+        "Proximal Policy Optimization",
+        "self-play",
+        "frozen opponents",
+        "league",
+        "u19588",
+        "u33457",
+        "checkpoint",
+        "held-out maps",
+        "starting positions",
+        "60 Hz",
+        "强化学习",
+        "近端策略优化",
+        "自博弈",
+        "对手配比",
+        "静止靶",
+        "冻结策略",
+        "本地推理",
+        "留出地图",
+        "交换起点",
+        "策略选型",
+        "检查点"
+      ],
+      "linkPlacement": "top",
+      "links": [
+        {
+          "label": [
+            "Play in browser",
+            "在线试玩"
+          ],
+          "url": "https://jarrettchen217.github.io/tank-trouble-reconstruction/"
+        },
+        {
+          "label": [
+            "YouTube · 4:45",
+            "YouTube · 4:45"
+          ],
+          "url": "https://youtu.be/Jfh3qYhDdbU"
+        },
+        {
+          "label": [
+            "GitHub (access required)",
+            "GitHub（需权限）"
+          ],
+          "url": "https://github.com/JarrettChen217/tank-trouble-reconstruction"
+        }
+      ]
+    },
+    {
+      "id": "job-search-workflow",
+      "name": [
+        "Job Search Workflow",
+        "求职流水线（Job Search Workflow）"
+      ],
+      "date": [
+        "Dec 2026",
+        "2026年12月"
+      ],
+      "region": null,
+      "type": "personal",
+      "tech": "JavaScript, evidence scoring, task scheduling",
+      "summary": [
+        "Compare four job descriptions against one fictional profile, then use the task simulator to resume a waiting tab or choose a model for the next task.",
+        "用一份虚构简介对照四份岗位描述，查看每一分的依据。切到任务模拟，恢复等待中的标签页，或为下一项任务选择模型。"
+      ],
+      "background": [
+        "I designed the scoring rules and preparation tiers to decide where to spend review time. Coding agents implemented the interactive examples. Fit Lab runs the scoring formula locally. The task simulator illustrates how a reviewer could manage several tasks at once.",
+        "我设计了评分规则和准备分档，用来决定如何分配复核时间。编程智能体负责实现交互示例。Fit Lab 在本地运行评分公式，任务模拟则展示一种可以同时跟进多项任务的设计。"
+      ],
+      "work": [],
+      "context": [
+        "Web prototype",
+        "网页原型"
+      ],
+      "boundary": [
+        "All examples are synthetic. This page uses no accounts, collects no applicant data and submits no applications.",
+        "全部示例均为虚构。本页不接入账号、不收集求职者资料，也不执行投递。"
+      ],
+      "sectionOrder": [
+        "workflow",
+        "background",
+        "scope"
+      ],
+      "keywords": [
+        "Fit Lab",
+        "JD",
+        "career-ops",
+        "resume",
+        "task simulator",
+        "browser tabs",
+        "pause",
+        "host",
+        "model selection",
+        "reasoning effort",
+        "岗位匹配",
+        "简历",
+        "证据",
+        "评分",
+        "分档",
+        "标签页",
+        "等待",
+        "恢复",
+        "任务模拟",
+        "宿主",
+        "模型选择",
+        "推理强度"
+      ]
+    },
+    {
       "id": "zooxr",
       "name": [
         "ZooXR",
         "ZooXR（跨设备动物园）"
       ],
       "date": [
-        "Feb – Apr 2026 · Columbia University · COMS W4172",
-        "2026年2月 – 2026年4月 · 哥伦比亚大学 · COMS W4172"
+        "Feb – Apr 2026",
+        "2026年2–4月"
       ],
       "region": "ny",
       "type": "academic",
@@ -57,6 +426,11 @@ const PROJECTS = {
         "ZooXR 是哥伦比亚大学三维用户界面课程的作业。设计者和游客看到的是同一座园区的两个视角。拿起手机时，可以对照眼前的真实空间安排布局；戴上头显后，就能从游客的视角看这座动物园。"
       ],
       "work": [],
+      "context": [
+        "Columbia University",
+        "哥伦比亚大学"
+      ],
+      "course": "COMS W4172",
       "process": {
         "heading": [
           "How the phone-built zoo reaches the headset",
@@ -277,8 +651,8 @@ const PROJECTS = {
         "Meeting Transcribe（大模型转录与纪要流程）"
       ],
       "date": [
-        "Jun 2026 – Oct 2026",
-        "2026年6月 – 2026年10月"
+        "Jun – Oct 2026",
+        "2026年6–10月"
       ],
       "region": "ny",
       "type": "personal",
@@ -292,6 +666,10 @@ const PROJECTS = {
         "我设计了工作流程和输出格式，与编程 Agent 一起确定复核状态和判断阈值，也负责设计模型选型实验并核验结果。主要代码和实验执行由编程 Agent 完成。"
       ],
       "work": [],
+      "context": [
+        "Agent skill",
+        "智能体技能"
+      ],
       "journey": [
         {
           "title": [
@@ -391,8 +769,8 @@ const PROJECTS = {
         "Dance XR（VR 舞蹈练习系统）"
       ],
       "date": [
-        "Apr 2026 – May 2026 · Columbia University team project · COMS W4172",
-        "2026年4月 – 2026年5月 · 哥伦比亚大学团队项目 · COMS W4172"
+        "Apr – May 2026",
+        "2026年4–5月"
       ],
       "region": "ny",
       "type": "team",
@@ -423,6 +801,11 @@ const PROJECTS = {
           "在原型迭代至最终演示的过程中承担多次合并、设备构建与集成修复。"
         ]
       ],
+      "context": [
+        "Columbia University",
+        "哥伦比亚大学"
+      ],
+      "course": "COMS W4172",
       "workHeading": [
         "My contribution",
         "我的贡献"
@@ -623,8 +1006,8 @@ const PROJECTS = {
         "Agent AI（文档问答助手）"
       ],
       "date": [
-        "2026 — ongoing",
-        "2026年 — 持续开发"
+        "2026 – Present",
+        "2026年至今"
       ],
       "region": "ny",
       "type": "personal",
@@ -642,6 +1025,10 @@ const PROJECTS = {
           "My goal was to get a question from upload to answer. I wrote the MCP search server that exposes SerpAPI as a tool. Express can pass the user’s question to that tool over standard input and output, then use the returned web results to generate a separate answer.",
           "我当时想跑通从上传文件到提问、回答的流程。我编写了 MCP 搜索服务器，把 SerpAPI 封装成工具。Express 可以通过标准输入输出把问题交给它，再用返回的网页结果单独生成回答。"
         ]
+      ],
+      "context": [
+        "Study assistant",
+        "学习助手"
       ],
       "workHeading": [
         "My contribution",
@@ -927,8 +1314,8 @@ const PROJECTS = {
         "SocialAI（AI 社交平台）"
       ],
       "date": [
-        "Dec 2025 – Mar 2026 · Maintenance in Jun 2026",
-        "2025年12月 – 2026年3月 · 2026年6月维护"
+        "Dec 2025 – Mar 2026",
+        "2025年12月 – 2026年3月"
       ],
       "region": "ny",
       "type": "academic",
@@ -946,6 +1333,10 @@ const PROJECTS = {
           "I wrote the Go endpoints for creating and searching posts from the React app and indexed the posts in Elasticsearch so they could be retrieved by keyword or author.",
           "我为 React 应用编写了发帖和搜索的 Go 接口，并将帖子索引到 Elasticsearch，支持按正文关键词或作者检索。"
         ]
+      ],
+      "context": [
+        "Social platform",
+        "社交平台"
       ],
       "workHeading": [
         "My contribution during the course",
@@ -1282,6 +1673,10 @@ const PROJECTS = {
           "我把菜品明细和总价的修改放进同一个事务。写入成功后，服务会使该顾客的购物车缓存失效，让下一次读取拿到更新后的内容。"
         ]
       ],
+      "context": [
+        "Full-stack web app",
+        "全栈网页应用"
+      ],
       "workHeading": [
         "My work on the cart",
         "我的购物车实现"
@@ -1537,8 +1932,8 @@ const PROJECTS = {
         "VitalGuard AI（AIoT 可穿戴健康洞察原型）"
       ],
       "date": [
-        "Sep 2025 – Dec 2025",
-        "2025年9月 – 2025年12月"
+        "Sep – Dec 2025",
+        "2025年9–12月"
       ],
       "region": "ny",
       "type": "academic",
@@ -1565,6 +1960,11 @@ const PROJECTS = {
           "参与 ESP32 到 Flask 的数据链路与面向浏览器的服务流程。"
         ]
       ],
+      "context": [
+        "Columbia University",
+        "哥伦比亚大学"
+      ],
+      "course": "EECS E4764",
       "workHeading": [
         "Hao Chen’s contribution",
         "Hao Chen 的贡献"
@@ -1892,8 +2292,8 @@ const PROJECTS = {
         "SpireSight（桌面截图助手）"
       ],
       "date": [
-        "May 2026 – Jun 2026",
-        "2026年5月 – 2026年6月"
+        "May – Jun 2026",
+        "2026年5–6月"
       ],
       "region": "ny",
       "type": "personal",
@@ -1907,6 +2307,10 @@ const PROJECTS = {
         "我在规格中要求通过同一个接口把截图发给 OpenAI、Anthropic 和 Gemini 的模型。我运行应用，对照规格验收流式回答，再结合 CI 结果决定是否接受发布。"
       ],
       "work": [],
+      "context": [
+        "Desktop assistant",
+        "桌面助手"
+      ],
       "process": {
         "heading": [
           "Why Sword Boomerang fits this deck",
@@ -2420,8 +2824,8 @@ const PROJECTS = {
         "Berry Street Teachers App（教师应用设计）"
       ],
       "date": [
-        "Feb 2025 – Aug 2025",
-        "2025年2月 – 2025年8月"
+        "Feb – Aug 2025",
+        "2025年2–8月"
       ],
       "region": "au",
       "type": "team",
@@ -2435,6 +2839,11 @@ const PROJECTS = {
         "这是一个以 Trauma-Informed Positive Education（TIPE，创伤知情积极教育）为背景的大学客户合作项目。TIPE 是一种以优势为基础的教育方法，关注学生的情绪调节、人际关系、身心健康与学习参与。受到压力或不利经历影响的学生，有时难以及时识别和表达自己的感受，以及自己是否已经准备好进入学习状态。因此，本项目探索了一种简单且非评判性的数字签到方式，让学生表达当下的学习准备度，同时帮助教师更清楚地了解班级可能需要的支持。"
       ],
       "work": [],
+      "context": [
+        "University of Melbourne",
+        "墨尔本大学"
+      ],
+      "course": "SWEN90009 / SWEN90014",
       "logo": {
         "src": "assets/projects/berry-street/wombat-mark.webp",
         "width": 380,
@@ -2811,8 +3220,8 @@ const PROJECTS = {
         "Algorithms in Action（AVL 树可视化）"
       ],
       "date": [
-        "Aug 2024 – Oct 2024",
-        "2024年8月 – 2024年10月"
+        "Aug – Oct 2024",
+        "2024年8–10月"
       ],
       "region": "au",
       "type": "team",
@@ -2839,6 +3248,11 @@ const PROJECTS = {
           "担任 Scrum Master，并修复递归回放导航行为。"
         ]
       ],
+      "context": [
+        "University of Melbourne",
+        "墨尔本大学"
+      ],
+      "course": "COMP30022",
       "logo": {
         "src": "assets/projects/avl-visualisation/aia-mark.webp",
         "width": 300,
@@ -3206,8 +3620,8 @@ const PROJECTS = {
         "Midas Curse（Unity 生存游戏）"
       ],
       "date": [
-        "Aug 2023 – early Nov 2023",
-        "2023年8月 – 2023年11月初"
+        "Aug – Nov 2023",
+        "2023年8–11月"
       ],
       "region": "au",
       "type": "team",
@@ -3234,6 +3648,11 @@ const PROJECTS = {
           "在后续开发阶段参与敌人生成与动画调整、场景集成及实现调试。"
         ]
       ],
+      "context": [
+        "University of Melbourne",
+        "墨尔本大学"
+      ],
+      "course": "COMP30019",
       "mechanics": {
         "heading": [
           "How the game works",
@@ -3678,8 +4097,8 @@ const PROJECTS = {
         "ROS AI 智能小车 — 仿真基础设施"
       ],
       "date": [
-        "Sep 2024 – Nov 2024",
-        "2024年9月 – 2024年11月"
+        "Sep – Nov 2024",
+        "2024年9–11月"
       ],
       "region": "au",
       "type": "team",
@@ -3705,6 +4124,10 @@ const PROJECTS = {
           "Prepared simulated sensor signals for reinforcement-learning teammates to explore path recognition; game-controller driving was intended to collect behaviour examples for imitation-learning experiments.",
           "为强化学习团队准备模拟传感器信号，用于探索路径识别；手柄驾驶则计划用于采集行为示例，服务模仿学习实验。"
         ]
+      ],
+      "typeLabel": [
+        "Mentored project",
+        "导师指导项目"
       ],
       "architecture": [
         {
@@ -3828,8 +4251,8 @@ const PROJECTS = {
         "Tetress — A* 搜索与 MCTS 博弈智能体"
       ],
       "date": [
-        "March 2024 to May 2024 · University of Melbourne · COMP30024 Artificial Intelligence · Semester 1, 2024",
-        "2024年3月 – 2024年5月 · 墨尔本大学 · COMP30024 Artificial Intelligence · 2024年第一学期"
+        "Mar – May 2024",
+        "2024年3–5月"
       ],
       "region": "au",
       "type": "academic",
@@ -3839,8 +4262,8 @@ const PROJECTS = {
         "与 Jiayi Sun 共同完成的两阶段 AI 项目：先以基于 A* 的启发式搜索规划单人任务，再构建结合启发式落子排序与动态时间分配的 MCTS 博弈智能体。"
       ],
       "background": [
-        "Tetress is an 11×11 toroidal strategy game in which players place tetrominoes and completed rows or columns clear. This two-person University of Melbourne COMP30024 Artificial Intelligence project by ByteBrainers connected a planning task with adversarial play on the same game model.",
-        "Tetress 是一款基于 11×11 环面棋盘的策略游戏：玩家放置四格骨牌，填满的行或列会被清除。ByteBrainers 在墨尔本大学 COMP30024 Artificial Intelligence 课程中以两人合作的形式，在同一游戏模型上衔接了规划任务与对抗博弈。"
+        "Tetress is an 11×11 toroidal strategy game in which players place tetrominoes and completed rows or columns clear. In Semester 1, 2024, our two-person team ByteBrainers took on this project for COMP30024 Artificial Intelligence at the University of Melbourne. We connected a planning task with adversarial play on the same game model.",
+        "Tetress 是一款基于 11×11 环面棋盘的策略游戏：玩家放置四格骨牌，填满的行或列会被清除。2024 年第一学期，ByteBrainers 在墨尔本大学 COMP30024 Artificial Intelligence 课程中以两人合作的形式，在同一游戏模型上衔接了规划任务与对抗博弈。"
       ],
       "work": [
         [
@@ -3856,6 +4279,11 @@ const PROJECTS = {
           "Jiayi 记录在案的 Part B 工作涵盖启发式评分、减少自我淘汰、基于对手行动空间的调整，以及模拟加速修复。"
         ]
       ],
+      "context": [
+        "University of Melbourne",
+        "墨尔本大学"
+      ],
+      "course": "COMP30024",
       "workHeading": [
         "Collaboration & contribution",
         "协作与贡献"
@@ -4082,6 +4510,11 @@ const PROJECTS = {
           "分离连接任务、服务逻辑与基于 JSON 的持久化。"
         ]
       ],
+      "context": [
+        "University of Melbourne",
+        "墨尔本大学"
+      ],
+      "course": "COMP90015",
       "keywords": [
         "distributed systems",
         "concurrency",
@@ -4096,8 +4529,8 @@ const PROJECTS = {
         "自主配送应用"
       ],
       "date": [
-        "Mar 2026 – Apr 2026",
-        "2026年3月 – 2026年4月"
+        "Mar – Apr 2026",
+        "2026年3–4月"
       ],
       "region": "ny",
       "type": "academic",
@@ -4123,6 +4556,10 @@ const PROJECTS = {
           "As team lead, I turned proposed features into backlog items with acceptance criteria, planned sprints, and merged teammates’ pull requests.",
           "作为队长，我把拟议功能整理成带有验收标准的待办事项，制定迭代计划，并合并队友的拉取请求。"
         ]
+      ],
+      "context": [
+        "Delivery app",
+        "配送应用"
       ],
       "workHeading": [
         "My contributions",
@@ -4421,6 +4858,11 @@ const PROJECTS = {
           "加入基于 notebook 的数据检查流程，并实现污染/Lucky Clover 扩展的重要部分，包括污染区域与传播、可视化覆盖层，以及受污染程度影响的变异和衰老逻辑。"
         ]
       ],
+      "context": [
+        "University of Melbourne",
+        "墨尔本大学"
+      ],
+      "course": "SWEN90004",
       "demo": {
         "src": "assets/projects/daisyworld/daisyworld-extension-local-demo.mp4",
         "poster": "assets/projects/daisyworld/daisyworld-extension-local-poster.webp",
@@ -4489,6 +4931,10 @@ const PROJECTS = {
           "集成 Room 存储、Retrofit 网络访问与 ExoPlayer 播放。"
         ]
       ],
+      "context": [
+        "Android app",
+        "Android 应用"
+      ],
       "keywords": [
         "Android",
         "mobile",
@@ -4504,8 +4950,8 @@ const PROJECTS = {
         "矿山自动化验证 — Java 并发、JBMC 与 Jazzer"
       ],
       "date": [
-        "Nov 2025 – Dec 2025",
-        "2025年11月 – 2025年12月"
+        "Nov – Dec 2025",
+        "2025年11–12月"
       ],
       "region": "ny",
       "type": "academic",
@@ -4536,6 +4982,11 @@ const PROJECTS = {
           "整理仓库结构，并完成架构、fuzzing 与 JBMC 文档。"
         ]
       ],
+      "context": [
+        "Columbia University",
+        "哥伦比亚大学"
+      ],
+      "course": "CSEE W6863",
       "journey": [
         {
           "title": [

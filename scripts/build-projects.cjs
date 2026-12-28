@@ -16,11 +16,20 @@ function compile(source) {
     if (!p || typeof p.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id) || ids.has(p.id)) fail(`Invalid or duplicate project ID: ${p?.id}`);
     ids.add(p.id);
     if (typeof p.published !== 'boolean') fail(`${p.id}: published must be true or false`);
-    if (!['ny','au','us','cn','remote'].includes(p.region)) fail(`${p.id}: invalid region`);
+    if (p.region !== null && !['ny','au','us','cn','remote'].includes(p.region)) fail(`${p.id}: invalid region`);
     if (!['personal','academic','team','industrial'].includes(p.type)) fail(`${p.id}: invalid type`);
     if (typeof p.tech !== 'string' || !p.tech.trim()) fail(`${p.id}: tech is required`);
     if (!Array.isArray(p.work)) fail(`${p.id}: work must be a list`);
     const result = {id:p.id, name:bi(p.name,`${p.id}.name`), date:bi(p.date,`${p.id}.date`), region:p.region, type:p.type, tech:p.tech, summary:bi(p.summary,`${p.id}.summary`), background:bi(p.background,`${p.id}.background`), work:p.work.map((w,i)=>bi(w,`${p.id}.work[${i}]`))};
+    for (const field of ['context', 'typeLabel']) {
+      if (p[field] !== undefined) result[field] = bi(p[field], `${p.id}.${field}`);
+    }
+    if (p.course !== undefined) {
+      if (!result.context || typeof p.course !== 'string' || !p.course.trim()) {
+        fail(`${p.id}.course: provide a course code and bilingual context`);
+      }
+      result.course = p.course.trim();
+    }
     if(p.teamCredit!==undefined)fail(`${p.id}.teamCredit is deprecated; use team and members instead`);
     if(p.workHeading!==undefined)result.workHeading=bi(p.workHeading,`${p.id}.workHeading`);
     if(p.logo !== undefined){
@@ -175,6 +184,7 @@ function compile(source) {
       const expectedUrl=`https://youtu.be/${value.videoId}`;
       if(![expectedEmbed,legacyEmbed].includes(value.embedUrl)||value.url!==expectedUrl)fail(`${field}: untrusted or mismatched YouTube URL`);
       result.youtubeDemo={videoId:value.videoId,embedUrl:value.embedUrl,url:value.url,title:bi(value.title,`${field}.title`),linkLabel:bi(value.linkLabel,`${field}.linkLabel`)};
+      if (value.caption !== undefined) result.youtubeDemo.caption = bi(value.caption, `${field}.caption`);
     }
     if(p.boundary) result.boundary=bi(p.boundary,`${p.id}.boundary`);
     if(p.team !== undefined) result.team=bi(p.team,`${p.id}.team`);

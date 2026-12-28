@@ -169,3 +169,43 @@ header .languages{flex-shrink:0}
 .process-diagram img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 .process-diagram a span { display: inline-block; margin-top: .6rem; }
 .process-diagram figcaption { margin-top: .4rem; }
+
+/* In-page examples share the project route and the site's language control. */
+.project-examples > [id] { min-width: 0; }
+.example-switch {
+  display: flex;
+  gap: 1.4rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.3rem;
+}
+.example-switch button {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #536b79;
+  font-size: 14px;
+  padding: 9px 2px;
+  min-height: 44px;
+}
+.example-switch button:hover { color: #213e50; }
+.example-switch button[aria-pressed=true] {
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 650;
+}
+
+/* Project cards share their title and context layout with the detail view. */
+.project-entry .row,.project-heading{gap:2px 16px;flex-wrap:nowrap}
+.project-heading{flex:1;min-width:0}
+.project-entry h3,.project-heading .detail-heading{overflow-wrap:anywhere}
+.project-date{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.project-entry .meta,.project-entry .tech,.project-date,.detail-title-row + .detail-meta{color:#586f7b}
+.project-context{margin-top:2px}
+.entry-links{display:flex;flex-wrap:wrap;gap:3px 17px;margin-top:8px;font-size:13px;line-height:1.65}
+.entry-links a{font-size:inherit;font-weight:500;overflow-wrap:anywhere}
+.entry-links a span{white-space:nowrap}
+@media(max-width:640px){
+  .project-entry .row,.project-heading{display:block}
+  .project-date{display:block}
+  .entry-links{gap:4px 13px}
+}

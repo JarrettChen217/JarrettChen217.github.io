@@ -55,6 +55,10 @@ Internship photos use responsive WebP derivatives in `assets/internships/`. Publ
 
 Projects have stable `id` values, bilingual names/descriptions/dates, `region`, `type`, `tech`, `keywords`, and `published` status. `published: false` keeps a draft out of the generated browser data. It does NOT make the YAML private if this repository is published, so never store secrets or private documents there.
 
+Keep `date` limited to the project period. Cards and detail pages show the bilingual `context` (school or project focus), optional `course` code and project type together. If context is omitted, the location appears there when available. Use a bilingual `typeLabel` for a more specific description such as “Mentored project”. The `region` and `type` fields still control the filters.
+
+Cards show the project overview, playable demo, first resource and YouTube video when available. Set `linkPlacement: top` to use the first four distinct `links` in their listed order on both the card and detail page. Mention access restrictions in both translations of the link label.
+
 After editing:
 
 ```sh
@@ -113,6 +117,10 @@ journey:
 
 Both languages are required. Only title/body are compiled; do not put private research in this public YAML. Homepage selection and excerpt overrides remain independent of this detail content. Photo candidates go in `photo-inbox/<project-id>/`; they are not automatically published or rendered. Selected AVL images are now explicitly listed in the gallery. Documents can be linked after individual review.
 
-The catalogue contains 12 visible project overviews and one unpublished software-modelling draft. The draft needs confirmation of individual contributions. Dance XR and other Unity projects await source materials. Industrial internship details and personal contact information remain outside the catalogue pending confirmation.
+### Interactive project examples
+
+The `workflow` key in `sectionOrder` places an example inside a project detail view. Gnome Heist and Tank Maze use original decision diagrams. Job Search Workflow groups Fit Lab and the task simulator under a single catalogue entry. Their modules load from `assets/projects/<project-id>/` when the detail route opens. A language switch preserves the in-memory selections. Reloading the page resets the examples.
+
+Use `region: null` to omit an unverified location. These entries appear under All locations and are excluded when a specific location is selected. The software-modelling draft remains unpublished.
 
 Keep private source documents and internal employer assets out of this repository.

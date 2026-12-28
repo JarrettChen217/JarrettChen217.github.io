@@ -1,12 +1,16 @@
 # Personal website preview
 
-A bilingual, responsive academic-style website with Overview, searchable Internship and Projects catalogues, individual detail views, and Contact.
+A bilingual portfolio with Overview, Internship, Projects, Photography, and Contact.
 
 ## Local preview
 
 Run `python3 -m http.server 54839 --bind 127.0.0.1` in this directory, then open `http://localhost:54839`.
 
 ## Editing
+
+### Photography
+
+The navigation and About me section both link to [Between Frames](https://jarrettchen217.github.io/between-frames/). Set `CONTENT.photographyUrl` in `content.js` to change the destination or leave it empty to hide both entries. The gallery and portfolio deploy independently and share the `hao-language` preference on the same origin. The gallery preview server can override both links by injecting a `photography-preview` meta tag into a temporary copy of the portfolio.
 
 ### Header brand
 

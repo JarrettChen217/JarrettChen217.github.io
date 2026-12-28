@@ -132,7 +132,7 @@ function requestSequence(p){
  const phases=diagram.phases.map(phase=>`<h4>${esc(t(phase.title))}</h4><ol>${phase.messages.map(message=>
    `<li><strong>${actors[message.from]} → ${actors[message.to]}</strong> · ${esc(t(message.label))}</li>`).join('')}</ol>`).join('');
  return `<section class="detail-section request-sequence"><h3>${title}</h3>
-   <a href="${file}.svg" target="_blank" rel="noopener" aria-label="${label('Enlarge the sequence diagram','放大查看时序图')}"><img src="${file}.svg" alt="${title}" loading="lazy" decoding="async"></a>
+   <a href="${file}.svg" data-gallery-preview aria-haspopup="dialog" aria-label="${label('Enlarge the sequence diagram','放大查看时序图')}"><img src="${file}.svg" alt="${title}" decoding="async"></a>
    <div class="sequence-links"><a href="${file}.svg" target="_blank" rel="noopener">${label('View full size','查看大图')} ↗</a>
    <a href="${file}.mmd" download>${label('Download Mermaid source','下载 Mermaid 源文件')}</a></div>
    <details><summary>${label('Read the sequence step by step','逐步阅读文字版')}</summary>${phases}</details></section>`;
@@ -167,9 +167,9 @@ function projectMechanics(p){if(!p.mechanics?.steps?.length)return '';return `<s
 function processDiagram(diagram) {
   if (!diagram) return '';
   const src = esc(t(diagram.src));
-  return `<figure class="process-diagram"><a href="${src}" target="_blank" rel="noopener">
+  return `<figure class="process-diagram"><a href="${src}" data-gallery-preview aria-haspopup="dialog">
     <img src="${src}" alt="${esc(t(diagram.alt))}">
-    <span>${label('Open full-size sequence diagram', '查看完整时序图')} ↗</span>
+    <span>${label('Enlarge sequence diagram', '放大查看时序图')}</span>
   </a><figcaption>${esc(t(diagram.caption))}</figcaption></figure>`;
 }
 function projectProcess(p){if(!p.process?.stages?.length)return '';const copy=`<p class="process-kicker">${esc(t(p.process.kicker||['Design process','设计过程']))}</p><h3>${esc(t(p.process.heading))}</h3><p>${esc(t(p.process.intro))}</p>`;const header=p.process.badge?`<div class="process-header process-header-with-badge"><div class="process-header-copy">${copy}</div><img class="process-badge" src="${esc(p.process.badge.src)}" width="${p.process.badge.width}" height="${p.process.badge.height}" alt="${esc(t(p.process.badge.alt))}" decoding="async"></div>`:`<div class="process-header">${copy}</div>`;return `<section class="project-process">${header}${processDiagram(p.process.diagram)}<div class="process-stages">${p.process.stages.map((stage,index)=>`<article class="process-stage" id="process-${esc(stage.id)}"><div class="process-stage-marker" aria-hidden="true"><span>${String(index+1).padStart(2,'0')}</span></div><div class="process-stage-content"><p class="process-stage-label">${esc(t(stage.label))}</p><h4>${esc(t(stage.title))}</h4><p>${esc(t(stage.body))}</p>${stage.contribution?`<p class="process-contribution"><strong>${label('My contribution','我的贡献')}</strong><span>${esc(t(stage.contribution))}</span></p>`:''}${stage.findings?.length?`<ul class="process-findings">${stage.findings.map(finding=>`<li>${esc(t(finding))}</li>`).join('')}</ul>`:''}${stage.gallery?.length?`<div class="process-gallery">${stage.gallery.map(processMedia).join('')}</div>`:''}${demoVideo(stage.demo)}</div></article>`).join('')}</div></section>`;}
@@ -353,28 +353,6 @@ function layoutGalleries(){
     grids.forEach(grid=>{galleryResizeObserver.observe(grid);grid.querySelectorAll('figure').forEach(f=>galleryResizeObserver.observe(f));});
   }
 }
-function openGalleryPreview(link){
-  const photo=link.querySelector('img');
-  const caption=link.closest('figure').querySelector('figcaption')?.textContent||photo.alt;
-  const dialog=document.createElement('dialog');
-  dialog.className='photo-preview';
-  dialog.setAttribute('aria-label',t(['Image preview','图片预览']));
-  dialog.innerHTML=`<button type="button" class="photo-preview-close" autofocus aria-label="${label('Close preview','关闭预览')}">×</button><figure><img src="${esc(link.getAttribute('href'))}" alt="${esc(photo.alt)}"><figcaption>${esc(caption)}</figcaption></figure>`;
-  const previousOverflow=document.documentElement.style.overflow;
-  const close=()=>dialog.close();
-  dialog.querySelector('button').addEventListener('click',close);
-  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
-  dialog.addEventListener('close',()=>{
-    document.documentElement.style.overflow=previousOverflow;
-    dialog.remove();
-    window.removeEventListener('hashchange',close);
-    if(link.isConnected)link.focus({preventScroll:true});
-  },{once:true});
-  document.body.append(dialog);
-  dialog.showModal();
-  document.documentElement.style.overflow='hidden';
-  window.addEventListener('hashchange',close);
-}
 function openVideoPreview(button){
   const figure=button.closest('.project-demo');
   const original=figure.querySelector('video');
@@ -430,7 +408,7 @@ document.addEventListener('click',event=>{
   const videoButton=event.target.closest('[data-video-preview]');
   if(videoButton){openVideoPreview(videoButton);return;}
   const link=event.target.closest('[data-gallery-preview]');
-  if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(!link||!window.PhotoSwipe||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   openGalleryPreview(link);
 });

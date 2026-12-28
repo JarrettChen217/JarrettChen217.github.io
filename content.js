@@ -1,5 +1,6 @@
 // Profile content is separate from the project catalogue.
 const CONTENT = {
+  photographyUrl: 'https://jarrettchen217.github.io/between-frames/',
   email:'hao.chen1281@gmail.com', github:'https://github.com/JarrettChen217', linkedin:'https://www.linkedin.com/in/chen-hao-j33625/', instagram:'https://www.instagram.com/jarrettchen7/', instagramHandle:'@jarrettchen7', wechat:'Che8147',
   education: {
     columbia: {

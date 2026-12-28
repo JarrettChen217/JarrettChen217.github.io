@@ -16,7 +16,7 @@ function compile(source) {
     if (!p || typeof p.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id) || ids.has(p.id)) fail(`Invalid or duplicate project ID: ${p?.id}`);
     ids.add(p.id);
     if (typeof p.published !== 'boolean') fail(`${p.id}: published must be true or false`);
-    if (!['ny','au','us','cn','remote'].includes(p.region)) fail(`${p.id}: invalid region`);
+    if (p.region !== null && !['ny','au','us','cn','remote'].includes(p.region)) fail(`${p.id}: invalid region`);
     if (!['personal','academic','team','industrial'].includes(p.type)) fail(`${p.id}: invalid type`);
     if (typeof p.tech !== 'string' || !p.tech.trim()) fail(`${p.id}: tech is required`);
     if (!Array.isArray(p.work)) fail(`${p.id}: work must be a list`);

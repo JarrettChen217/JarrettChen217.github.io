@@ -113,6 +113,10 @@ journey:
 
 Both languages are required. Only title/body are compiled; do not put private research in this public YAML. Homepage selection and excerpt overrides remain independent of this detail content. Photo candidates go in `photo-inbox/<project-id>/`; they are not automatically published or rendered. Selected AVL images are now explicitly listed in the gallery. Documents can be linked after individual review.
 
-The catalogue contains 12 visible project overviews and one unpublished software-modelling draft. The draft needs confirmation of individual contributions. Dance XR and other Unity projects await source materials. Industrial internship details and personal contact information remain outside the catalogue pending confirmation.
+### Interactive project examples
+
+The `workflow` key in `sectionOrder` places an example inside a project detail view. Gnome Heist and Tank Maze use original decision diagrams. Job Search Workflow groups Fit Lab and the task simulator under a single catalogue entry. Their modules load from `assets/projects/<project-id>/` when the detail route opens. A language switch preserves the in-memory selections. Reloading the page resets the examples.
+
+Use `region: null` to omit an unverified location. These entries appear under All locations and are excluded when a specific location is selected. The software-modelling draft remains unpublished.
 
 Keep private source documents and internal employer assets out of this repository.

@@ -402,3 +402,28 @@ test('Tetress publishes a bounded bilingual two-stage course case study with lin
  html=vm.runInContext("language='zh';detail('tetress')",context);
  assert.match(html,/Tetress — A\* 搜索与 MCTS 博弈智能体/);assert.match(html,/UCB 引导的节点选择/);assert.ok(!html.includes('MCTS selection, expansion'));
 });
+
+test('the three public case studies keep course media out and leave Overview unchanged', () => {
+  const { projects, selected } = run(fixture());
+  const ids = ['gnome-heist', 'tank-maze', 'job-search-workflow'];
+  for (const id of ids) {
+    const project = projects.find(p => p.id === id);
+    assert.ok(project, id);
+    assert.equal(project.sectionOrder[0], 'workflow');
+    assert.ok(!selected.some(item => item.id === id));
+    for (const key of ['play', 'gallery', 'demo', 'featuredVideo', 'youtubeDemo', 'links']) {
+      assert.equal(project[key], undefined);
+    }
+  }
+  const tank = projects.find(p => p.id === 'tank-maze');
+  assert.match(tank.credits[0].title.join(' '), /Killfield/);
+  assert.equal(projects.find(p => p.id === 'job-search-workflow').region, null);
+});
+
+test('a project may explicitly omit its location but cannot silently lose it', () => {
+  const doc = fixture();
+  doc.projects[0].region = null;
+  assert.equal(run(doc).projects[0].region, null);
+  delete doc.projects[0].region;
+  assert.throws(() => run(doc), /invalid region/);
+});

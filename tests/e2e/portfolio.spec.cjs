@@ -308,10 +308,13 @@ for (const project of ['agent-ai', 'social-ai', 'online-ordering']) {
         await expect(image).toHaveAttribute('src', base + '-thumb.webp');
         await expect(image).toHaveAttribute('srcset', new RegExp(base + '-thumb\\.webp \\d+w, ' + base + '\\.webp \\d+w'));
         await link.click();
-        const enlarged = page.locator('dialog[open] img');
+        const viewer = page.locator('.pswp[data-ready]');
+        const enlarged = viewer.locator('.pswp__item[aria-hidden="false"] img:not(.pswp__img--placeholder)');
         await expect(enlarged).toHaveAttribute('src', base + '.webp');
         await enlarged.evaluate(img => img.decode());
         await page.keyboard.press('Escape');
+        await expect(page.locator('.pswp')).toHaveCount(0);
+        await expect(link).toBeFocused();
       }
     }
   });

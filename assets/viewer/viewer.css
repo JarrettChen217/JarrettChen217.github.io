@@ -1,0 +1,59 @@
+body:has(.pswp){overflow:hidden}
+.pswp{--pswp-bg:#0c0e0f;--pswp-icon-color:#fff;color:#f3f3f1;letter-spacing:.01em}
+.pswp .pswp__top-bar{padding-right:14px}
+.pswp button svg{display:block;margin:auto;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.pswp button,.pswp button:hover{color:#f6fafb}
+.pswp button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.pswp button.pswp__button--arrow{height:136px;width:76px;margin-top:-95px;color:#ffffffa6;transition:opacity .24s,color .24s}
+.pswp .pswp__button--arrow svg{width:30px;height:30px;stroke-width:1.2;filter:drop-shadow(0 1px 4px #0009);transition:transform .24s}
+.pswp .pswp__button--arrow:hover{color:white}
+.pswp .pswp__button--arrow:hover svg{transform:scale(1.1)}
+.pswp.still .pswp__button--arrow:not(:focus-visible):not(:hover){opacity:0}
+.pswp--zoomed-in .plus{display:none}
+.pswp--click-to-zoom.pswp--zoomed-in .pswp__img:not(:active){cursor:zoom-out}
+.pswp .proof-meta{position:absolute;top:0;left:26px;font-size:13px;line-height:58px;color:#d2d3d4;pointer-events:none;text-shadow:0 1px 5px #0009}
+.pswp .proof-footer{position:absolute;bottom:0;left:0;width:100%;padding:0 5vw 15px;color:#eaeae9;text-align:center;background:linear-gradient(transparent,#0c0e0fe8 45%,#0c0e0f)}
+.proof-footer:before,.proof-footer:after{position:absolute;bottom:30px;font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#bfc1c1}
+.proof-footer:before{content:"© Hao";left:26px}
+.proof-footer:after{content:attr(data-position);right:26px;white-space:pre}
+.proof-footer p{font:17px/1.38 var(--display);margin:0 auto 10px;max-width:82vw;text-wrap:balance}
+.proof-footer:lang(zh) p{font-size:16px;letter-spacing:.045em}
+.proof-roll{margin:auto;display:flex;align-items:center;gap:5px;width:fit-content;max-width:min(68vw,740px);overflow-x:auto;scrollbar-width:none;position:relative;touch-action:pan-x;padding:6px;overscroll-behavior:contain}
+.proof-roll::-webkit-scrollbar{display:none}
+.proof-roll button{flex:none;opacity:.52;width:37px;height:40px;transition:opacity .24s,width .24s;border-radius:3px}
+.proof-roll button img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.proof-roll button:hover{opacity:.9}
+.proof-roll [aria-current=true]{opacity:1;outline:1.5px solid #eee;outline-offset:2px;width:61px;margin:0 4px}
+@media(max-width:700px){
+ .pswp .proof-meta{left:17px;font-size:12px}
+ .pswp .pswp__top-bar{padding-right:3px}
+ .pswp .proof-footer{padding:0 0 max(11px,env(safe-area-inset-bottom))}
+ .pswp .proof-footer p{font-size:14px;max-width:92vw}
+ .proof-footer:before,.proof-footer:after{display:none}
+ .proof-roll{max-width:100vw}
+ .proof-roll button{height:36px;width:30px}
+ .proof-roll [aria-current=true]{width:52px}
+}
+@media(max-height:479px){.proof-footer p,.proof-footer:before,.proof-footer:after{display:none}.pswp .proof-footer{padding-bottom:5px}}
+@media(prefers-reduced-motion:reduce){.pswp *{transition:none!important}}
+
+.photo-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.full-photo,.full-files summary{display:inline-flex;align-items:center;gap:5px;min-height:40px;font-size:13px}
+.full-photo{color:var(--muted)}
+.full-photo svg:not(.world),.full-files svg:not(.world){width:16px;height:16px}
+.full-photo:hover{text-decoration:underline;text-underline-offset:4px}
+.pswp .proof-meta{max-width:calc(100% - 245px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.full-files{position:absolute;right:126px;top:10px}
+.full-files summary{cursor:pointer;list-style:none;line-height:1;color:white;padding:0 4px}
+.full-files summary::-webkit-details-marker{display:none}
+.full-files[open] svg{transform:rotate(180deg)}
+.full-files div{position:absolute;top:45px;right:0;width:236px;max-width:calc(100vw - 24px);background:#202324fa;color:white;padding:9px;border:1px solid #ffffff24;border-radius:14px;box-shadow:0 14px 42px #0004}
+.full-files span,.full-files a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 11px;font-size:14px;min-height:44px;border-radius:7px}
+.full-files span{font-size:12px;letter-spacing:.05em;color:#c2cbce;min-height:32px}
+.full-files a:hover,.full-files a:focus-visible{color:white;background:#ffffff16}
+.full-files small{color:#c2cbce;font-size:12px}
+@media(max-width:700px){
+  .full-files{right:106px}
+  .full-files div{right:-94px}
+  .pswp .proof-meta{max-width:calc(100% - 218px)}
+}

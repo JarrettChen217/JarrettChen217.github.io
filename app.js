@@ -119,7 +119,7 @@ function internshipAgentSkills(i){if(!i.agentSkills?.stages?.length)return '';re
 function internshipDelivery(i){if(!i.delivery?.steps?.length)return '';return `<section class="internship-delivery"><div class="internship-delivery-header"><p class="process-kicker">${label('Cross-functional delivery','跨职能交付')}</p><h3>${esc(t(i.delivery.heading))}</h3><p>${esc(t(i.delivery.intro))}</p></div><ol>${i.delivery.steps.map((step,index)=>`<li class="internship-delivery-step"><span aria-hidden="true">${String(index+1).padStart(2,'0')}</span><h4>${esc(t(step.title))}</h4><p>${esc(t(step.body))}</p></li>`).join('')}</ol></section>`;}
 function internshipDetail(id){const i=CONTENT.internships.find(item=>item.id===id);if(!i)return `<h2 tabindex="-1">${label('Internship not found','未找到实习')}</h2><a href="#internships">${label('Back to internships','返回实习列表')}</a>`;const background=i.background?`<section class="detail-section internship-background"><h3>${label('Background','项目背景')}</h3><p>${esc(t(i.background))}</p></section>`:'';const highlights=i.highlights?.length?`<section class="detail-section"><h3>${label('What I learned','关键收获')}</h3><ul class="internship-highlights">${i.highlights.map(item=>`<li>${esc(t(item))}</li>`).join('')}</ul></section>`:'';const gallery=i.gallery?.length?`<section class="detail-section"><h3>${label('Internship moments','实习记录')}</h3><div class="gallery-grid internship-gallery">${i.gallery.map(internshipImage).join('')}</div></section>`:'';const boundary=i.boundary?`<section class="detail-section internship-boundary"><h3>${label('Public case-study scope','公开案例范围')}</h3><p>${esc(t(i.boundary))}</p></section>`:'';const heading=i.logo?`<div class="detail-title-row"><h2 class="detail-heading" tabindex="-1">${esc(t(i.company))}</h2>${companyLogo(i.logo,'company-logo')}</div>`:`<h2 class="detail-heading" tabindex="-1">${esc(t(i.company))}</h2>`;return `<a class="back" href="#internships"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg>${label('Back to all internships','返回所有实习')}</a>${heading}<div class="detail-meta">${esc(t(i.date))}<br>${esc(t(i.place))} · ${esc(t(i.role))}${i.team?`<br>${label('Team','团队')}: ${esc(t(i.team))}`:''}<br>${esc(i.tech)}</div><p>${esc(t(i.summary))}</p>${background}${internshipWork(i)}${internshipAgentSkills(i)}${projectProcess(i)}${internshipDelivery(i)}${highlights}${gallery}${boundary}`;}
 function projects(){const options=(values,current)=>`<option value="all">${label('All','全部')}</option>`+Object.entries(values).map(([k,v])=>`<option value="${k}" ${current===k?'selected':''}>${esc(t(v))}</option>`).join('');return `<section><h2>${label('Projects','项目作品')}</h2><p class="page-intro">${label('Explore projects by location, context, or technology.','按地点、项目类型或技术关键词浏览项目。')}</p><div class="search-field"><label for="project-search">${label('Search projects','搜索项目')}</label><input id="project-search" type="search" value="${esc(filters.query)}" placeholder="${label('Name, technology, or keyword…','名称、技术栈或关键词…')}" autocomplete="off"></div><div class="filters"><label>${label('Location','地点')}<select id="region">${options(places,filters.region)}</select></label><label>${label('Project type','项目类型')}<select id="type">${options(types,filters.type)}</select></label></div><div class="filter-status"><div id="result-count" class="results" role="status" aria-live="polite"></div><button id="reset-filters">${label('Clear filters','清除筛选')}</button></div><div id="project-results"></div></section>`;}
-function matches(p){const tokens=filters.query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);const processText=(p.process?.stages||[]).flatMap(stage=>[...stage.label,...stage.title,...stage.body,...(stage.contribution||[]),...(stage.findings||[]).flat()]);const text=[...p.name,...p.summary,...(p.keywords||[]),p.tech,...(p.background||[]),...(p.work||[]).flat(),...processText,...(places[p.region] || []),...types[p.type],...projectContextFields(p).flat(),...p.date].join(' ').normalize('NFKC').toLowerCase();return (filters.region==='all'||filters.region===p.region)&&(filters.type==='all'||filters.type===p.type)&&tokens.every(token=>text.includes(token));}
+function matches(p){const tokens=filters.query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);const processText=(p.process?.stages||[]).flatMap(stage=>[...stage.label,...stage.title,...stage.body,...(stage.contribution||[]),...(stage.findings||[]).flat()]);const text=[...p.name,...p.summary,...Object.values(p.mda||{}).flat(),...(p.keywords||[]),p.tech,...(p.background||[]),...(p.work||[]).flat(),...processText,...(places[p.region] || []),...types[p.type],...projectContextFields(p).flat(),...p.date].join(' ').normalize('NFKC').toLowerCase();return (filters.region==='all'||filters.region===p.region)&&(filters.type==='all'||filters.type===p.type)&&tokens.every(token=>text.includes(token));}
 function updateResults(){const found=CONTENT.projects.filter(matches);document.querySelector('#result-count').textContent=t([`${found.length} of ${CONTENT.projects.length} projects`,`${found.length} / ${CONTENT.projects.length} 个项目`]);document.querySelector('#project-results').innerHTML=found.map(p=>entry(p)).join('')||`<p class="empty">${label('No matching projects. Try another keyword or clear the filters.','没有匹配的项目，请更换关键词或清除筛选。')}</p>`;}
 function journey(p){if(!p.journey?.length)return '';return `<section class="detail-section project-journey"><h3>${esc(t(p.journeyHeading||['Highlights & development','成果与实现']))}</h3>${p.journey.map(item=>`<article class="journey-entry"><h4>${esc(t(item.title))}</h4><p>${esc(t(item.body))}</p></article>`).join('')}</section>`;}
 function memberByline(p){if(!p.members?.length)return '';return `<br>${label('Members: ','成员：')}<span class="team-members">${p.members.map(member=>{const name=esc(t(member.name));const url=member.github||member.url;return url?`<a class="team-member-link" href="${esc(url)}" target="_blank" rel="noopener">${name}</a>`:name}).join(' · ')}</span>`;}
@@ -164,6 +164,51 @@ function processMedia(item){
  const image=language==='en' && item.englishImage ? item.englishImage : item;
  return `<figure><a href="${esc(image.src)}" data-gallery-preview aria-haspopup="dialog" aria-label="${label('Open larger image: ','查看大图：')}${esc(t(item.alt))}"><img src="${esc(image.thumbnail)}" srcset="${esc(image.thumbnail)} ${image.thumbnailWidth}w, ${esc(image.src)} ${image.width}w" sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) 65vw, 800px" width="${image.width}" height="${image.height}" loading="lazy" decoding="async" alt="${esc(t(item.alt))}"></a><figcaption>${esc(t(item.caption))}</figcaption></figure>`;}
 function projectMechanics(p){if(!p.mechanics?.steps?.length)return '';return `<section class="project-mechanics"><div class="mechanics-header"><p class="mechanics-kicker">${label('Core gameplay loop','核心玩法循环')}</p><h3>${esc(t(p.mechanics.heading))}</h3><p>${esc(t(p.mechanics.intro))}</p></div><ol class="mechanics-flow">${p.mechanics.steps.map((step,index)=>`<li id="mechanic-${esc(step.id)}"><span class="mechanics-index" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><h4>${esc(t(step.title))}</h4><p>${esc(t(step.body))}</p></li>`).join('')}</ol></section>`;}
+function challengeWheel() {
+  // Short labels for the eleven clusters in the course's Motivation Atlas.
+  const motivations = [
+    ['Challenge','挑战'], ['Competition','竞争'], ['Progress','进展'], ['Discovery','探索'],
+    ['Fantasy','幻想'], ['Expression','表达'], ['Fellowship','社交'], ['Sensation','感官'],
+    ['Chance','运气'], ['Relaxation','放松'], ['Meaning','意义']
+  ];
+  const points = motivations.map((name, index) => {
+    const angle = 2 * Math.PI * index / motivations.length;
+    const x = Math.sin(angle), y = -Math.cos(angle);
+    const anchor = index === 0 ? 'middle' : x > 0 ? 'start' : 'end';
+    return `<g${index === 0 ? ' class="atlas-selected"' : ''}>
+      <circle cx="${88*x}" cy="${88*y}" r="${index === 0 ? 7 : 4}"/>
+      <text x="${104*x}" y="${104*y + 5}" text-anchor="${anchor}">${esc(t(name))}</text>
+    </g>`;
+  }).join('');
+  return `<figure class="atlas">
+    <svg viewBox="-187 -124 374 248" role="img" aria-label="${label('Challenge selected from eleven player motivations','从十一种玩家动机中选取挑战')}">
+      <circle r="88" fill="none" stroke="#9fb5bf"/>
+      <path d="M0 -81 V-38" stroke="#a05025" stroke-width="2"/>
+      <text class="atlas-focus" text-anchor="middle" y="-4">${label('Challenge','挑战')}</text>
+      <text text-anchor="middle" y="17">${label('and mastery','与掌握')}</text>
+      ${points}
+    </svg>
+    <figcaption>${label('Simplified from ','简图参考')}<a href="https://github.com/columbia-university-ai-games/motivation-atlas" target="_blank" rel="noopener">${label('Columbia’s Motivation Atlas','哥大课程 Motivation Atlas')} ↗</a></figcaption>
+  </figure>`;
+}
+
+function projectMda({mda}) {
+  if (!mda) return '';
+  const layers = [
+    ['mechanics', 'Mechanics', '机制'],
+    ['dynamics', 'Dynamics', '动态'],
+    ['aesthetics', 'Aesthetics', '体验']
+  ];
+  return `<section class="project-mda">
+    <a class="mda-source" href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf#page=2" target="_blank" rel="noopener">${label('MDA framework','MDA 游戏设计框架')} ↗</a>
+    <h3>${esc(t(mda.heading))}</h3>
+    <div class="mda-layout">
+      ${mda.atlasFocus === 'challenge' ? challengeWheel() : ''}
+      <dl>${layers.map(([key,en,zh]) => `<div><dt>${label(en,zh)}</dt><dd>${esc(t(mda[key]))}</dd></div>`).join('')}</dl>
+    </div>
+  </section>`;
+}
+
 function processDiagram(diagram) {
   if (!diagram) return '';
   const src = esc(t(diagram.src));
@@ -217,6 +262,7 @@ function setupProjectExamples() {
 }
 function detailSections(p){
  const sections={
+  mda:()=>projectMda(p),
   video:()=>featuredVideo(p),background:()=>`<div class="detail-section"><h3>${label('Background','项目背景')}</h3><p>${esc(t(p.background))}</p>${p.backgroundLink?`<a class="background-link" href="${esc(p.backgroundLink.url)}" target="_blank" rel="noopener">${esc(t(p.backgroundLink.label))}<span aria-hidden="true"> ↗</span></a>`:''}</div>`,mechanics:()=>projectMechanics(p),process:()=>projectProcess(p),
   product:()=>gallery(p,'product'),contributions:()=>p.work.length?`<div class="detail-section"><h3>${esc(t(p.workHeading||['Work & contribution','工作与贡献']))}</h3><ul>${p.work.map(w=>`<li>${esc(t(w))}</li>`).join('')}</ul></div>`:'',
   demo:()=>demoVideo(p),youtube:()=>youtubeDemo(p),journey:()=>journey(p),architecture:()=>architecture(p),sequence:()=>requestSequence(p),prompts:()=>promptLibrary(p),workflow:()=>projectWorkflow(p.id),engineering:()=>gallery(p,'engineering'),team:()=>gallery(p,'team'),credits:()=>credits(p),

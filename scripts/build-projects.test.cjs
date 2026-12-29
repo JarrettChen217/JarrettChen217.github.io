@@ -416,7 +416,8 @@ test('game demos match their catalogue videos and leave Overview unchanged', () 
       assert.equal(project.sectionOrder[0], 'workflow');
       assert.equal(project.youtubeDemo, undefined);
     } else {
-      const order = ['background', 'youtube', 'journey', 'workflow', 'contributions'];
+      const design = id === 'gnome-heist' ? ['mda', 'process'] : ['process', 'mda'];
+      const order = ['background', 'youtube', ...design, 'journey', 'workflow', 'contributions'];
       assert.deepEqual(project.sectionOrder.slice(0, order.length), order);
       const video = project.youtubeDemo;
       assert.equal(video.url, project.links.find(link => link.url.startsWith('https://youtu.be/')).url);
@@ -465,4 +466,21 @@ test('project dates stay separate from bilingual context and course codes', () =
   delete p.course;
   p.typeLabel = {zh: '导师指导项目'};
   assert.throws(() => run(doc), /typeLabel: both en and zh/);
+});
+
+test('MDA sections require bilingual layers and keep private notes out of the build', () => {
+  const doc = fixture();
+  const game = doc.projects.find(p => p.id === 'gnome-heist');
+  game.mda.notes = 'private playtest notes';
+  const { projects } = run(doc);
+  const gnome = projects.find(p => p.id === game.id);
+  assert.deepEqual(gnome.process.stages.map(stage => stage.id), ['g1','g2','g3','g4']);
+  assert.equal(gnome.mda.atlasFocus, 'challenge');
+  assert.equal(gnome.mda.notes, undefined);
+  assert.equal(projects.find(p => p.id === 'tank-maze').mda.atlasFocus, undefined);
+  game.mda.atlasFocus = 'unknown';
+  assert.throws(() => run(doc), /mda.atlasFocus/);
+  delete game.mda.atlasFocus;
+  delete game.mda.aesthetics.zh;
+  assert.throws(() => run(doc), /mda.aesthetics/);
 });

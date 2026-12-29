@@ -66,7 +66,7 @@ projects:
         body:
           en: At the classroom showcase I stayed quiet and watched. It was easy to go straight to Play and miss the tutorial. When an Easy mode came up, I chose to keep the detection ranges and teach the available moves first. New players now start in five skippable practice rooms. At the kennel they tap Space four times to escape the dog, then press F to throw a bone. Browser tests cover both actions. I still want to see a newcomer use the bone without a hint.
           zh: 课堂展示时，我在旁边观察，没有出声提示。玩家很容易直接点「开始」，错过教程。有人建议加简单模式，我担心缩短侦测距离会改变潜行路线，于是先保留原有难度，把五关可跳过的练习放到首次进入游戏时。犬舍关让玩家连按四次空格挣脱，再按 F 扔骨头引开狗。浏览器测试验证了这两个操作，新玩家能否在无人提示时主动用上骨头，还要再观察。
-    workHeading: {en: Which defense actually reached the player?, zh: 玩家真正遇到的是哪套防守？}
+    workHeading: {en: 'Which defense actually reached the player?', zh: 玩家真正遇到的是哪套防守？}
     work:
       - en: I specified 12 fixed inputs covering three mornings in each of four scenarios. The model and the rule baseline get the same map, visible clues and board state each time.
         zh: 我设计了四组情境，每组取三个清晨，共 12 个固定输入。每次对照时，模型和规则基线看到相同的地图、线索和棋盘状态。
@@ -509,7 +509,7 @@ projects:
       stages:
         - id: study-question
           label: {en: From the study notes, zh: 从复习笔记出发}
-          title: {en: Does adding mass change the period?, zh: 增加质量，周期就一定变长吗？}
+          title: {en: 'Does adding mass change the period?', zh: 增加质量，周期就一定变长吗？}
           body:
             en: Compare a small-angle pendulum with a cart on a spring. This question needs two passages from the physics notes. In the recorded retrieval trial, the pendulum passage ranked first and the spring passage second.
             zh: 把小角度单摆和弹簧小车放在一起比较，这道题需要笔记里两处不同的依据。本地检索试跑中，单摆段落排第一，弹簧小车排第二。
@@ -571,7 +571,7 @@ projects:
                 zh: 时序图按主分支源码绘制。下方实机画面来自单独的演示分支。
         - id: retrieval-evaluation
           label: {en: Physics notes · Retrieval check, zh: 物理笔记 · 检索评测}
-          title: {en: Did the search find the passages needed to answer?, zh: 检索找回了解题所需的段落吗？}
+          title: {en: 'Did the search find the passages needed to answer?', zh: 检索找回了解题所需的段落吗？}
           body:
             en: For this portfolio check, twelve original physics passages were paired with twelve questions. Reference passages were marked before the run. Two questions needed two passages each, and one had no supporting passage. The PDF loader, splitter and in-memory store followed the project code. The first OpenAI call returned HTTP 401, so the initial trial used local MiniLM embeddings. After the credential was updated, the same questions ran against both OpenAI configurations, text-embedding-3-small (Docker demo) and text-embedding-ada-002 (main default). All three runs used the same 12 passages and returned four per question.
             zh: 这次为作品集准备了十二段原创物理笔记和十二道题，在运行前标出每题需要的原文。其中两题各需两段，有一题在笔记中找不到依据。PDF 提取、切分和内存向量库沿用项目实现。首次 OpenAI 请求返回 HTTP 401，当时单独用本地 MiniLM 完成基线试跑。更新凭据后，同一组题分别用 Docker 演示的 text-embedding-3-small 和主分支默认的 text-embedding-ada-002 重跑。三轮实际切出的 12 段完全一致，每题均取前四段。
@@ -602,7 +602,7 @@ projects:
                 zh: 三轮的四格计数相同。两次 OpenAI 重跑与 MiniLM 分别对照，各有 11 道题的排序列表发生变化。用返回的向量重新计算余弦相似度，逐题都复现了前四段的顺序。
         - id: walkthrough
           label: {en: Browser walkthrough, zh: 浏览器实测}
-          title: {en: How did the two answers compare?, zh: 同一题，两路回答说了什么？}
+          title: {en: 'How did the two answers compare?', zh: 同一题，两路回答说了什么？}
           body:
             en: In Chrome I uploaded the twelve-page physics notes and asked how adding mass affects each oscillator. Both panels returned an answer. The document answer matched the notes on mass dependence, and the web answer included both period formulas and links to its sources. The notes qualify the pendulum formula as a small-angle result. Neither answer mentioned that condition.
             zh: 在 Chrome 上传十二页物理笔记，再问增加质量会怎样影响两种振子的周期。文档回答与笔记对质量的判断一致；网页回答还列出了两个周期公式及来源链接。回头核对讲义，单摆一节明确写了「小角度」，两路回答都漏掉了这个适用条件。
@@ -1185,7 +1185,7 @@ projects:
               zh: 录屏开头保留了飞剑回旋镖的推荐理由。接着我在商店再次提问，可以看到同一聊天窗口里逐步出现新的建议。
         - id: settings
           label: {en: Settings, zh: 设置}
-          title: {en: What goes into the next request?, zh: 下一次追问会带上什么？}
+          title: {en: 'What goes into the next request?', zh: 下一次追问会带上什么？}
           body:
             en: In Providers, I can configure a service and refresh its list of models. In General, I can choose which screenshots accompany a follow-up. With “Latest only”, earlier chat messages keep their text and only the current message can include an image. The deck summary from Inspect still goes into the prompt as text. That lets me ask about a new reward screen while keeping the same deck in context.
             zh: 我可以在 Providers 里配置服务、刷新可选模型，再到 General 里决定追问时带哪些截图。选「Latest only」时，之前的聊天保留文字，只有本次消息可以附图。Inspect 整理出的牌库摘要仍然以文字放进提示词。这样换到新的奖励画面时，模型既能看眼前的选项，也能参考刚才那副牌。

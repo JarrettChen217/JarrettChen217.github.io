@@ -48,6 +48,18 @@ function compile(source) {
       if(url.protocol!=='https:')fail(`${field}: URL must use HTTPS`);
       result.backgroundLink={label:bi(value.label,`${field}.label`),url:url.href};
     }
+    if (p.mda !== undefined) {
+      const field = `${p.id}.mda`;
+      const { atlasFocus } = p.mda || {};
+      result.mda = {};
+      for (const key of ['heading', 'mechanics', 'dynamics', 'aesthetics']) {
+        result.mda[key] = bi(p.mda?.[key], `${field}.${key}`);
+      }
+      if (atlasFocus !== undefined) {
+        if (atlasFocus !== 'challenge') fail(`${field}.atlasFocus: unsupported motivator`);
+        result.mda.atlasFocus = atlasFocus;
+      }
+    }
     if(p.mechanics !== undefined){
       const field=`${p.id}.mechanics`;const value=p.mechanics;
       if(!value||typeof value!=='object'||Array.isArray(value))fail(`${field}: must be an object`);
@@ -244,7 +256,7 @@ function compile(source) {
       }
     }
     if(p.sectionOrder !== undefined){
-      const field=`${p.id}.sectionOrder`;const allowed=new Set(['video','background','mechanics','process','product','contributions','demo','youtube','journey','architecture','sequence','prompts','workflow','engineering','team','credits','resources','scope']);
+      const field=`${p.id}.sectionOrder`;const allowed=new Set(['video','background','mechanics','mda','process','product','contributions','demo','youtube','journey','architecture','sequence','prompts','workflow','engineering','team','credits','resources','scope']);
       if(!Array.isArray(p.sectionOrder)||p.sectionOrder.some(key=>typeof key!=='string'||!allowed.has(key))||new Set(p.sectionOrder).size!==p.sectionOrder.length)fail(`${field}: invalid or duplicate section key`);
       result.sectionOrder=[...p.sectionOrder];
     }

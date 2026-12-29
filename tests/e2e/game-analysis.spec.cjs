@@ -115,3 +115,27 @@ test('Gnome Heist separates the fourth night from the overall result', async ({ 
   await expect(demo.getByRole('radio', { name: '超时' })).toBeChecked();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test('the two MDA cases distinguish design intent from peer feedback in both languages', async ({page}) => {
+  for (const id of ['gnome-heist','tank-maze']) {
+    const gnome = id === 'gnome-heist';
+    await page.goto('/#project/' + id);
+    await page.locator('[data-lang=en]').click();
+    const section = page.locator('.project-mda');
+    await expect(section.locator('dt')).toHaveText(['Mechanics','Dynamics','Aesthetics']);
+    await expect(section.locator('dd').last()).toContainText(gnome ? 'I didn’t ask' : 'frustrating');
+    await expect(section.locator('.atlas')).toHaveCount(gnome ? 1 : 0);
+    if (gnome) {
+      await expect(section.locator('.atlas a')).toHaveAttribute('href','https://github.com/columbia-university-ai-games/motivation-atlas');
+      await expect(page.locator('.process-stage-label')).toHaveText([/^G1/, /^G2/, /^G3/, /^G4/]);
+    } else {
+      await expect(page.locator('.project-journey')).toContainText('30-second');
+      await expect(page.locator('.project-journey')).toContainText('78 each');
+    }
+    await page.setViewportSize({width:320,height:780});
+    await page.locator('[data-lang=zh]').click();
+    await expect(section.locator('dt')).toHaveText(['机制','动态','体验']);
+    await expect(section.locator('dd').last()).toContainText(gnome ? '挑战' : '挫败');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});

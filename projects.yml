@@ -45,23 +45,66 @@ projects:
     region: ny
     type: academic
     tech: TypeScript, Cloudflare Workers, LLM evaluation
-    keywords: [browser game, playtesting, onboarding, tutorial, alarm, diversion, victory, farmer, model call, invalid action, timeout, rule-based fallback, offline evaluation, 浏览器游戏, 试玩, 新手引导, 教程, 警报, 诱饵, 结算, 农夫, 模型调用, 无效行动, 超时, 规则回退, 离线评测]
+    keywords: [MDA, Motivation Atlas, challenge, G1, G2, G3, G4, game design, 游戏设计, 挑战, 生产流程, browser game, playtesting, onboarding, tutorial, alarm, diversion, victory, farmer, model call, invalid action, timeout, rule-based fallback, offline evaluation, 浏览器游戏, 试玩, 新手引导, 教程, 警报, 诱饵, 结算, 农夫, 模型调用, 无效行动, 超时, 规则回退, 离线评测]
     summary:
       en: You have four nights to steal garden gnomes. Each morning, the farmer studies the tracks you left and decides where to defend the next night.
       zh: 你有四个夜晚潜入农场，偷走花园里的地精。每天清晨，农夫会根据你留下的脚印决定下一晚在哪里布防。
     background:
       en: I wanted players to fear a lamp on the first night and set it off on purpose by the fourth. For my individual COMS E6998 final, I kept the same farm across all four nights so players could learn its layout and spot new defenses. I directed the game design, chose how the farmer should react and reviewed the builds. Coding agents implemented the game.
       zh: 我希望玩家第一晚看见警报灯会绕开它，到了第四晚却会故意触发它。这是我在 COMS E6998 的个人期末项目。四晚都在同一座农场里，玩家有机会记住路线，也能发现农夫新增的防守设施。我负责游戏设计、农夫的决策规则和版本验收，编程智能体负责实现。
+    mda:
+      atlasFocus: challenge
+      heading: {en: The night a player set off the alarm on purpose, zh: 玩家故意踩进灯光的那一晚}
+      mechanics:
+        en: In the December 11 playtest, the rule-based farmer put a lamp beside the southwest tracks at dawn. At night, each new alarm sent him toward the latest light.
+        zh: 12 月 11 日试玩时，按规则行动的农夫在清晨沿着脚印找到西南角，装了一盏灯。夜里每响一次警报，他都会转向刚被触发的那盏灯。
+      dynamics:
+        en: On night four, a player wanted the northwest gnome. They told me they stepped into the southwest beam to draw the farmer away. On the way back through the courtyard they tripped another lamp twice. He turned back and caught them.
+        zh: 第四晚，一位玩家想偷西北角的地精。事后玩家告诉我，故意踩进西南角的灯光，是想把农夫引走。折返时，玩家又两次触发庭院的灯，农夫掉头把人抓住了。
+      aesthetics:
+        en: I chose Challenge from the course’s Motivation Atlas. I wanted the mischief of fooling the farmer and the relief of seeing him turn away. The player confirmed the trick was deliberate. I didn’t ask how it felt.
+        zh: 我从课程的 Motivation Atlas 中选了「挑战」。我希望玩家既有捉弄农夫的乐趣，也会在他转身时松一口气。玩家确认了诱敌的意图，当时我没追问感受。
+    process:
+      kicker: {en: Game development pipeline, zh: 游戏开发流程}
+      heading: {en: From the first pitch to the Gold build, zh: 从概念提案到 Gold 版本}
+      intro:
+        en: I led design and production through four course milestones. We reviewed the prototype and production plan together, so I could use the first playtest to decide what to build next.
+        zh: 我负责设计和制作，按课程的四个阶段推进。原型和制作计划在同一次评审中提交，我可以根据首次外部试玩，决定下一版要做什么。
+      stages:
+        - id: g1
+          label: {en: G1 · Concept, zh: G1 · 概念提案}
+          title: {en: 'Would a player leave a false trail?', zh: 玩家会故意留下假脚印吗？}
+          body:
+            en: In my pitch and game design document, I gave the farmer a limited budget and a partial view of last night’s tracks. I wanted to see whether a player would cross a flowerbed just to make him guard the wrong place.
+            zh: 在提案和游戏设计文档里，我限制了农夫的布防预算，也只让他看到昨夜留下的部分线索。我想观察玩家会不会特意踩过花坛，骗他把钱花在错误的地方。
+        - id: g2
+          label: {en: G2 · Playable prototype, zh: G2 · 可玩原型}
+          title: {en: A four-night test on one farm, zh: 在同一座农场连玩四晚}
+          body:
+            en: I kept entering from the west. When I spotted a new lamp in the southwest, I tried the east entrance. My first external player got stuck earlier, with a gnome in hand and no idea where to take it.
+            zh: 我连续几次从西边进入，看到西南角多了一盏灯，才改走东边。首位外部试玩者却卡在了更早的一步，已经拿到地精，却不知道该往哪儿送。
+        - id: g3
+          label: {en: G3 · Production, zh: G3 · 确定制作范围}
+          title: {en: Keeping the farm familiar, zh: 留下玩家能记住的地图}
+          body:
+            en: For this review I held the scope to one layout and four nights. I deferred a second farm and the kennel encounter. A familiar hedge gave players a landmark, so a new light beside it could change their plans. The dog joined the game later.
+            zh: 这次评审我把范围定在一张地图、四个夜晚，暂缓第二张地图和犬舍遭遇。玩家记得树篱在哪儿，才容易发现旁边多出的灯，进而考虑改道。狗在之后的版本里才登场。
+        - id: g4
+          label: {en: G4 · Gold review, zh: G4 · 发布前验收}
+          title: {en: Checking the whole run, zh: 验收完整的四夜流程}
+          body:
+            en: I reviewed the four-night build with the playtest log in hand. The automated run in the video shows a retry and four deliveries against the rule-based farmer. The December playtest gave me a second ending to check, a win after capture.
+            zh: 我对照试玩记录验收完整的四夜流程。上方录像用规则驱动的农夫演示了一次自动对局，重试后送出了四个地精。12 月的外部试玩还让我多验了一种结局，最后被抓，整局仍然获胜。
     journeyHeading: {en: What changed after playtesting, zh: 试玩之后，我改了什么}
     journey:
-      - title: {en: Three entrances to the same farm, zh: 三个入口通往同一座农场}
+      - title: {en: Showing the way home, zh: 让玩家看懂回程路线}
         body:
-          en: In the November prototype, the three entrances looked like a choice of maps. A player recognized a gnome but needed my help to get it home. The revised game pauses on the first map so all three exits are visible together. Once you pick up a gnome, the prompt tells you to press E at an open hedge. Only then does the delivery count go up.
-          zh: 11 月试玩原型时，三个入口容易让人以为是在选三张地图。玩家认出了地精，却需要我提示才知道该把它带去哪儿。新版第一次展开地图时会暂停游戏，让人看清三个出口的相对位置。拿到地精后，提示会引导玩家到敞开的树篱缺口按 E，送出地精才计分。
-      - title: {en: An alarm became a decoy, zh: 玩家把警报灯当成了诱饵}
+          en: The three entrances looked like three different maps. I paused play when the first map opens so players can see all three exits together. Carrying a gnome now brings up the instruction to press E at an open hedge.
+          zh: 三个入口看起来像三张不同的地图。我让游戏在第一次展开地图时暂停，方便玩家看清三个出口的位置。拿到地精后，提示会引导玩家到树篱缺口按 E。
+      - title: {en: Caught on the last night, zh: 最后一晚被抓，整局仍然获胜}
         body:
-          en: In a December playtest with the rule-based farmer, a player set off the southwest lamp to lure him away from a gnome in the northwest. Two more alarms in the courtyard redirected him. The farmer caught the player in the courtyard. The log showed the alarms, but it could not tell me when the player started opening the gate. I kept the timing and saved a question for the next test. Where does the player expect the farmer to go after the second alarm?
-          zh: 12 月的一次试玩里，玩家想拿西北角的地精，故意触发西南角的灯把农夫引开。随后庭院的灯又响了两次，按规则行动的农夫转向庭院，玩家最终被抓。记录能还原警报顺序，却看不出玩家何时开始按键开门。我保留了原来的开门时长。下次试玩时，我想先问一句，第二次警报响起后，你猜农夫会去哪儿？
+          en: Three deliveries win the game. A fourth makes it a perfect heist. That gives players a last chance to take a risk. The player who set off the lamp had already banked three, yet the capture dominated the screen. We put the overall result first and added a browser test for that ending. I kept the gate timing because the log couldn’t tell me when the player started opening it.
+          zh: 送出三个地精就赢，四个才算完美通关。这样玩家在第四晚还有冒险的余地。用灯诱敌的玩家已经送出三个，结算画面却只让人注意到被抓。我们把整局结果放在最前面，并为这个结局补了浏览器测试。记录里看不出玩家何时开始按键开门，我暂时保留了原来的开门时长。
       - title: {en: Teaching the escape before changing the difficulty, zh: 先让玩家学会脱身，再考虑降低难度}
         body:
           en: At the classroom showcase I stayed quiet and watched. It was easy to go straight to Play and miss the tutorial. When an Easy mode came up, I chose to keep the detection ranges and teach the available moves first. New players now start in five skippable practice rooms. At the kennel they tap Space four times to escape the dog, then press F to throw a bone. Browser tests cover both actions. I still want to see a newcomer use the bone without a hint.
@@ -77,7 +120,13 @@ projects:
     boundary:
       en: The examples illustrate the end screen and a fictional morning. The original evaluation cases remain private. The hosted playtest requires a Columbia email address.
       zh: 交互示例展示结算逻辑和一个虚构的清晨场景，原始评测样例不公开。在线试玩需使用哥大邮箱验证。
-    sectionOrder: [background, youtube, journey, workflow, contributions, scope]
+    credits:
+      - title: {en: G2 and G3 prototype review, zh: G2 与 G3 原型评审录像}
+        body:
+          en: In the November build, watch the new lamp on the west side and my choice of entrance the following night.
+          zh: 这段 11 月的原型录像里，可以对照西侧新装的灯和我下一晚选择的入口。
+        url: https://youtu.be/UXAGXYkpaY0
+    sectionOrder: [background, youtube, mda, process, journey, workflow, contributions, credits, scope]
 
   - id: tank-maze
     published: true
@@ -105,15 +154,53 @@ projects:
     region: ny
     type: academic
     tech: Reinforcement learning, PPO, local inference
-    keywords: [Tank Trouble, Killfield, Laika, Proximal Policy Optimization, self-play, frozen opponents, league, u19588, u33457, checkpoint, held-out maps, starting positions, 60 Hz, 强化学习, 近端策略优化, 自博弈, 对手配比, 静止靶, 冻结策略, 本地推理, 留出地图, 交换起点, 策略选型, 检查点]
+    keywords: [MDA, playtest, reconstruction, game design, ricochet, 试玩, 重建, 游戏设计, 反弹, Tank Trouble, Killfield, Laika, Proximal Policy Optimization, self-play, frozen opponents, league, u19588, u33457, checkpoint, held-out maps, starting positions, 60 Hz, 强化学习, 近端策略优化, 自博弈, 对手配比, 静止靶, 冻结策略, 本地推理, 留出地图, 交换起点, 策略选型, 检查点]
     summary:
       en: Drive a tank through a maze and dodge shells that bounce off walls. Your opponent runs a reinforcement learning policy locally, choosing a move on every tick.
       zh: 驾驶坦克穿过迷宫，躲开从墙面反弹的炮弹。对手在本地运行强化学习策略，游戏循环的每一步都要选出一个动作。
     background:
-      en: For my individual COMS E6998 midterm, I wanted a Tank Trouble opponent that could make a decision on every tick of a 60 Hz game. I chose local inference, set the acceptance criteria and playtested the Mac build. Coding agents implemented the game and ran the experiments. I reviewed the results and chose which policy to ship.
-      zh: Tank Maze 是我在 COMS E6998 的个人期中项目，灵感来自 Tank Trouble。我希望对手能在 60 Hz 的游戏循环中每一步都做出决策，因此选择了本地推理。我设定验收标准并试玩 Mac 版，编程智能体负责实现和运行实验。我根据评测结果决定游戏采用哪一版策略。
-    journeyHeading: {en: How the tank learned to fight, zh: 坦克如何学会对战}
+      en: For my individual COMS E6998 midterm, I reconstructed the two-tank duel from Tank Trouble and asked whether a learned opponent could beat Laika, a planner that aims bank shots and dodges shells. My PPO policy won 96 of 100 rounds against Laika, averaging 0.24 ms per local decision in that test. I chose the rules, playtested the Mac build and selected the policy. Coding agents implemented the game and ran the experiments.
+      zh: 在 COMS E6998 的个人期中项目里，我重建了 Tank Trouble 的双坦克对决，想看看强化学习对手能否打赢会预判反弹、躲避炮弹的规划型对手 Laika。期中评测对阵 Laika 的 100 局里，我的 PPO 策略赢了 96 局，本地推理每次决策平均耗时 0.24 毫秒。我负责确定规则、试玩 Mac 版和选择策略，编程智能体负责实现和运行实验。
+    process:
+      kicker: {en: Reconstructing Tank Trouble, zh: 重建 Tank Trouble 的对战玩法}
+      heading: {en: Preserving the pace of a duel at 60 Hz, zh: 在 60 Hz 下保留原来的对战节奏}
+      intro:
+        en: I started with the parts of the duel that determine whether you can line up a shot and still get out of its way.
+        zh: 重建时，我先看玩家能不能瞄准一发反弹炮，再赶在炮弹折返前躲开。
+      stages:
+        - id: timing
+          label: {en: Physics · 25 Hz to 60 Hz, zh: 物理模拟 · 从 25 Hz 到 60 Hz}
+          title: {en: More updates at the same speed, zh: 提高更新频率，保留车速和弹速}
+          body:
+            en: The Killfield reference engine ran at 25 Hz. We multiplied movement, turning and shell travel per tick by 25/60, then tested how far each moved in a second. That kept the time available to dodge a rebound while giving the controller 60 decisions per second.
+            zh: 参考引擎 Killfield 每秒更新 25 次。我们把每步的移动距离、转角和炮弹位移都乘以 25/60，再测试一秒内的总位移和转角。这样每秒能决策 60 次，玩家躲开反弹炮的时间仍和原来一样。
+        - id: controls
+          label: {en: Controls · 18 actions, zh: 操作 · 18 种动作}
+          title: {en: Aiming means turning the tank, zh: 想瞄准，就得转动车身}
+          body:
+            en: A and D rotate the tank. The policy has the same choices a player has on the keyboard, with three throttle states, three steering states and a fire button. I kept the map seed, the other player’s buttons and Laika’s plan out of its observations.
+            zh: A 和 D 控制车身转向。策略和玩家用同一套操作，前进、停下或倒退，配合左转、直行或右转，再决定是否开火。策略看不到地图种子、对手按键和 Laika 的计划。
+    mda:
+      heading: {en: 'When is it worth firing around a corner?', zh: 什么时候值得隔墙打一发反弹炮？}
+      mechanics:
+        en: You can have five shells in flight. A ricochet can hit your own tank. After the first kill, shells keep moving for five seconds and can still destroy the survivor.
+        zh: 每辆坦克最多同时有五发炮弹在场，反弹后也会击中自己。第一辆坦克被击毁后，炮弹还会飞五秒，幸存的一方也可能中弹。
+      dynamics:
+        en: In a peer playtest, one player waited behind a wall for the opponent to approach. In more complex mazes they stayed close to cover and worked out a bank shot from farther away.
+        zh: 同学试玩时，在简单地图上会躲在墙后等对手靠近。迷宫复杂起来后，玩家留在掩体附近，观察对手的位置，计算远距离反弹的角度。
+      aesthetics:
+        en: The player enjoyed the challenge of steering and felt a sense of accomplishment on Simple. On Hard, the opponent often fired before they could react. The same duel felt frustrating.
+        zh: 玩家喜欢转向带来的挑战，在 Simple 模式中打赢会有成就感。切到 Hard 后，对手经常抢在玩家反应过来前开火，体验就变成了挫败。
+    journeyHeading: {en: From a peer playtest to policy evaluation, zh: 从同学试玩到策略评测}
     journey:
+      - title: {en: Show the clock and keep Hard fast, zh: 把时间摆上屏幕，保留 Hard 的开火速度}
+        body:
+          en: The player spent a round looking for a firing angle and was surprised when time ran out. I wanted Hard to reward quick reactions. I kept its firing speed and made the 30-second limit visible above the maze. We added a time-up draw message, explained that rounds continue until you quit and switched to a more legible tutorial font. I checked the changes on Mac and in the browser.
+          zh: 玩家花了一整局找射击角度，时间到了才发现有时限。我希望 Hard 考验临场反应，所以保留了对手的开火速度，把 30 秒倒计时放到迷宫上方。我们补上超时平局提示，说明游戏会一直开新局，直到玩家退出，也换了更易读的教程字体。我在 Mac 和浏览器里都试玩了改版。
+      - title: {en: Testing the learned opponent on 100 unseen maps, zh: 单独评测强化学习对手}
+        body:
+          en: Simple and Hard are scripted opponents. For the midterm I froze 100 unseen maps and tested the same learned policy, u19588, against each opponent from a fixed seat. It won 96 rounds against its training partner Laika and 78 each against Simple and Hard. Against Simple, 18 rounds ran out of time.
+          zh: Simple 和 Hard 都由脚本控制。期中评测前，我固定了 100 张未见过的地图，让同一版强化学习策略 u19588 从固定一侧分别迎战各个对手。对训练时的陪练 Laika 赢了 96 局，对 Simple 和 Hard 各赢 78 局。其中对 Simple 有 18 局超时。
       - title: {en: Learning from simulated matches, zh: 在模拟对局中生成训练数据}
         body:
           en: Each training round generated fresh experience. One network head chose among 18 combinations of movement, steering and firing. The other estimated the expected return from that position. Proximal Policy Optimization (PPO) used the difference between outcomes and expectations to favor better moves. A clipped objective (ε = 0.2) limited the incentive to change action probabilities too sharply in one update.
@@ -124,16 +211,16 @@ projects:
           zh: 游戏里的 Hybrid 策略 u19588 一直和 Laika 对练，累计做了约 9,653 万次训练决策。Laika 会追击、瞄准反弹路径并躲避炮弹。可换成一动不动的靶子后，u19588 在 20 局诊断中有 7 局直到超时都没开一炮。把训练中遇到静止靶的概率提到 20% 后，同一组测试里没开炮的对局降到 4 局，但另一组对阵 Laika 的 20 局测试中，胜场从 20 降到了 15。
     workHeading: {en: Why I kept u19588 in the game, zh: 为什么游戏最终保留了 u19588}
     work:
-      - en: The newer policy lost more games than it won when both sides picked their most likely action. Sampling reversed that result. I wanted an improvement that held up under both ways of choosing actions.
-        zh: 双方都选概率最高的动作时，新策略输多赢少。改成按概率采样，结果又反了过来。我希望看到的提升能经得起这两种选法的检验。
-      - en: Against Laika on the same held-out maps, u33457 fired earlier on average but won 345 of 400 games. The existing u19588 won 371 of 400. I kept u19588, which had already replaced the external v17b baseline.
-        zh: 在同一批留出地图上对阵 Laika，u33457 平均开火更早，但 400 局赢了 345 局，现有的 u19588 则赢了 371 局。因此我保留了此前已替代外部基线 v17b 的 u19588。
+      - en: The newer policy, u33457, lost more games than it won when both sides picked their most likely action. Sampling reversed that result. I wanted an improvement that held up under both ways of choosing actions.
+        zh: 双方都选概率最高的动作时，新策略 u33457 输多赢少。改成按概率采样，结果又反了过来。我希望看到的提升能经得起这两种选法的检验。
+      - en: In a separate 400-game comparison against Laika on matched held-out maps, u33457 fired earlier on average but won 345 of 400 games. The existing u19588 won 371 of 400. I kept u19588, which had already replaced the external v17b baseline.
+        zh: 另一次对照使用相同的留出地图，每版各打 400 局。对阵 Laika 时，u33457 平均开火更早，但 400 局赢了 345 局，现有的 u19588 则赢了 371 局。因此我保留了此前已替代外部基线 v17b 的 u19588。
     credits:
       - title: {en: Killfield reference, zh: Killfield 参考项目}
         body:
           en: The course project drew on Killfield for the engine, Laika opponent and reference trainer. The original diagrams here illustrate the evaluation method.
           zh: 课程项目的引擎、Laika 对手和参考训练器借鉴了 Killfield。本页使用原创示意图说明评测方法。
-    sectionOrder: [background, youtube, journey, workflow, contributions, credits]
+    sectionOrder: [background, youtube, process, mda, journey, workflow, contributions, credits]
 
   - id: job-search-workflow
     published: true

@@ -231,3 +231,22 @@ html:has(.pswp){overflow:hidden;scrollbar-gutter:auto}
 .pswp .proof-footer:before{content:"Hao Chen"}
 .pswp .proof-footer p{max-height:4.14em;overflow-y:auto;overscroll-behavior:contain}
 .pswp img[src$=".svg"]{background:white}
+
+/* Game design cases */
+.project-mda { margin:40px 0 12px; padding-top:24px; border-top:1px solid var(--line); }
+.project-mda h3 { color:#35566b; font-size:21px; line-height:1.45; margin:6px 0 20px; }
+.mda-source,.atlas a { font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+.mda-layout dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin:0; }
+.mda-layout dt { color:var(--accent); font-size:14px; font-weight:650; }
+.mda-layout dd { margin:4px 0 0; font-size:14px; line-height:1.8; }
+.mda-layout:has(.atlas) { display:grid; grid-template-columns:42% minmax(0,1fr); gap:22px; align-items:center; }
+.atlas { margin:0; text-align:center; }
+.atlas figcaption { font-size:13px; color:#506c7b; text-wrap:balance; }
+.atlas svg { display:block; width:100%; max-width:390px; margin:auto; fill:#506c7b; font-size:14px; }
+.atlas-focus,.atlas-selected { font-weight:700; fill:#99471d; }
+.atlas-focus { font-size:20px; }
+.atlas + dl { grid-template-columns:1fr; gap:14px; }
+@media(max-width:800px) {
+  .atlas svg { font-size:16px; }
+  .mda-layout:has(.atlas),.mda-layout dl { grid-template-columns:1fr; gap:16px; }
+}
